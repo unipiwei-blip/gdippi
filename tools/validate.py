@@ -6,7 +6,8 @@ from bs4 import BeautifulSoup
 
 ROOT = r"D:\项目管理文件夹\2026-11-08-11-48-17"
 PAGES = ["index.html", "website.html", "miniprogram.html", "cases.html",
-         "service.html", "pricing.html", "contact.html", "sitemap.html"]
+         "service.html", "pricing.html", "contact.html", "sitemap.html",
+         "insights.html", "article-geo-search.html", "article-site-structure.html", "article-site-budget.html"]
 PAGES += ["case-shanghui.html", "case-cailie.html", "case-baydea.html", "case-jianzhuo.html", "case-guanxiang.html", "case-niling.html", "case-leiyiming.html"]
 NAV = set(PAGES) | {"sitemap.xml", "robots.txt", "CNAME"}
 ALL_CASE_SITES = ["zyyous.com", "91cailie.com", "baydea.com", "dgjzkj.com",
@@ -49,8 +50,8 @@ for name in PAGES:
 
     # 导航 7 项
     links = {a.get("data-nav") for a in soup.select(".nav-menu a")}
-    if len(links) != 7:
-        problems.append("%s: 主导航栏目数 %d（应为 7）" % (name, len(links)))
+    if len(links) != 8:
+        problems.append("%s: 主导航栏目数 %d（应为 8）" % (name, len(links)))
 
     # SEO 元信息
     if not soup.title or "极站 GOSITE" not in soup.title.string:
@@ -185,7 +186,7 @@ for name in PAGES:
     for need in ["Organization", "WebSite", "Service", "WebPage", "BreadcrumbList"]:
         if need not in types:
             problems.append("%s: JSON-LD 缺 %s" % (name, need))
-    if name.startswith("case-"):
+    if name.startswith("case-") or name.startswith("article-"):
         ogt = soup.find("meta", attrs={"property": "og:type"})
         if not ogt or ogt.get("content") != "article":
             problems.append("%s: 案例页 og:type 应为 article" % name)

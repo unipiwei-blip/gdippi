@@ -9,6 +9,7 @@ import json
 import datetime
 import html
 from case_details import CASE_DETAILS
+from site_articles import ARTICLES
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BRAND = "极站 GOSITE"
@@ -145,6 +146,7 @@ NAV = [
     ("服务亮点", "service.html", "service"),
     ("价格套餐", "pricing.html", "pricing"),
     ("联系我们", "contact.html", "contact"),
+    ("建站观察", "insights.html", "insights"),
 ]
 
 
@@ -181,6 +183,8 @@ def head(title, desc, keywords):
     og = SITE_URL + "assets/img/og-image.png"
     org_id = SITE_URL + "#organization"
     is_case = page.startswith("case-")
+    is_article = page.startswith("article-")
+    is_post = is_case or is_article
     today = datetime.date.today().isoformat()
     graph = [
         {"@type": "Organization", "@id": org_id, "name": BRAND, "url": SITE_URL,
@@ -209,6 +213,11 @@ def head(title, desc, keywords):
         crumbs.append({"@type": "ListItem", "position": 3,
                        "name": next(c["name"] for c in CASES if c["stem"] == page) + " 设计讲解",
                        "item": url})
+    elif is_article:
+        _a = next(a for a in ARTICLES if a["stem"] == page)
+        crumbs.append({"@type": "ListItem", "position": 2, "name": "建站观察",
+                       "item": SITE_URL + "insights.html"})
+        crumbs.append({"@type": "ListItem", "position": 3, "name": _a["title"], "item": url})
     elif page != "index":
         label = next((t for t, u, k in NAV if k == page), "网站地图")
         crumbs.append({"@type": "ListItem", "position": 2, "name": label, "item": url})
@@ -221,9 +230,9 @@ def head(title, desc, keywords):
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph},
                     ensure_ascii=False, separators=(",", ":"))
     share_url = share_image_url()
-    short_desc = share_summary(desc) if is_case else desc
+    short_desc = share_summary(desc) if is_post else desc
     esc_short = html.escape(short_desc, quote=True)
-    ogdesc = esc_short if is_case else desc
+    ogdesc = esc_short if is_post else desc
     og_img = share_url
     og_w, og_h = "400", "400"
     og_itype = "image/jpeg"
@@ -234,7 +243,7 @@ def head(title, desc, keywords):
                    esc_short, share_url))
     d = dict(title=title, brand=BRAND, desc=desc, keywords=keywords,
              url=url, og=og, ld=ld, page=page,
-             ogtype="article" if is_case else "website",
+             ogtype="article" if is_post else "website",
              ogalt=title + " | " + BRAND,
              ogdesc=ogdesc, ogimg=og_img, ogw=og_w, ogh=og_h,
              ogitype=og_itype, itemprop=itemprop)
@@ -1184,8 +1193,8 @@ def p_contact():
 def p_sitemap():
     b = []
     b.append(pagehero("网站地图", '全站内容，<span class="blue">一页看全</span>',
-                      "极站 GOSITE 的栏目、服务与案例设计讲解集中在这里，共 15 个页面，方便快速查找。",
-                      [("8 个栏目页", ""), ("7 个设计讲解", "pink"), ("XML 站点地图", "orange")],
+                      "极站 GOSITE 的栏目、服务、案例设计讲解与建站观察文章集中在这里，共 19 个页面，方便快速查找。",
+                      [("9 个栏目页", ""), ("7 个设计讲解", "pink"), ("3 篇建站观察", "orange")],
                       "SITE MAP"))
     entries = [
         ("首页", "index.html", "品牌定位、主营业务与案例", "layout"),
@@ -1196,6 +1205,7 @@ def p_sitemap():
         ("价格套餐", "pricing.html", "399 限时价与 998 标准价", "tag"),
         ("联系我们", "contact.html", "品牌介绍、上线流程与扫码咨询", "message"),
         ("网站地图", "sitemap.html", "全站栏目与设计讲解索引", "grid"),
+        ("建站观察", "insights.html", "SEO、GEO 与官网成本文章", "pen"),
     ]
     cells = "".join('''<a class="card glass reveal d%d" href="%s" style="display:block">
 <div class="ico">%s</div><h3 class="h3">%s</h3><p>%s</p></a>''' % (i % 4, url, icon(ic), title, desc)
@@ -1203,8 +1213,8 @@ def p_sitemap():
     b.append('''<section class="section tight"><div class="container">
 %s
 <div class="grid g4">%s</div>
-</div></section>''' % (sechead("SITE MAP / 栏目页面", '八个栏目，<span class="grad">各有主题</span>',
-                              "企业官网建设、商城小程序、案例、服务与价格资讯按主题分布。"), cells))
+</div></section>''' % (sechead("SITE MAP / 栏目页面", '九个栏目，<span class="grad">各有主题</span>',
+                              "企业官网建设、商城小程序、案例、服务与建站观察文章按主题分布。"), cells))
 
     detail_cards = "".join(
         '''<a class="card glass reveal d%d" href="%s.html" style="display:block">
@@ -1220,11 +1230,87 @@ def p_sitemap():
                               "构思与定位、框架结构、设计风格、色彩搭配、SEO 与整体剖析，均附 PC 端与手机端实拍。"),
                          detail_cards))
 
+    post_cards = "".join(
+        '''<a class="card glass reveal d%d" href="%s.html" style="display:block">
+<div class="ico">%s</div><h3 class="h3">%s</h3><p>%s · 建站观察</p></a>'''
+        % (i % 4, a["stem"], icon("pen"), a["title"], a["tag"])
+        for i, a in enumerate(ARTICLES))
+    post_cards += ('''<a class="card glass reveal" href="insights.html" style="display:block">
+<div class="ico">%s</div><h3 class="h3">全部文章</h3><p>3 篇 SEO 与 GEO 观察</p></a>''' % icon("grid"))
+    b.append('''<section class="section tight"><div class="container">
+%s
+<div class="grid g4">%s</div>
+</div></section>''' % (sechead("INSIGHTS / 建站观察", '三篇文章，<span class="blue">有数据有分析</span>',
+                             "AI 搜索、官网结构与年度预算，围绕中小企业建站关切展开。"), post_cards))
+
     b.append('''<section class="section tight"><div class="container">
 <div class="mini-card glass reveal" style="text-align:center">
 <h4>给搜索引擎的文件</h4>
 <p style="color:var(--muted);font-size:13.5px;margin-top:8px"><a href="sitemap.xml" style="color:var(--blue);font-weight:800">sitemap.xml</a>　·　<a href="robots.txt" style="color:var(--blue);font-weight:800">robots.txt</a></p>
 </div></div></section>''')
+    b.append(cta_section())
+    return "".join(b)
+
+
+def p_insights():
+    b = []
+    b.append(pagehero("建站观察", '建站这件事，<span class="blue">用数据说清楚</span>',
+                      "围绕中小企业建站的真实关切，结合公开数据与趋势，梳理可落地的判断方法。",
+                      [("3 篇文章", ""), ("SEO / GEO", "pink"), ("成本与结构", "orange")],
+                      "INSIGHTS"))
+    cells = "".join('''<a class="card glass reveal d%d" href="%s.html" style="display:block">
+<div class="ico">%s</div><h3 class="h3">%s</h3><p>%s</p>
+<div class="case-foot"><span class="no">%s</span><span class="no">%s</span></div></a>'''
+                    % (i % 3, a["stem"], icon("pen"), a["title"], a["tag"], a["date"], a["tag"])
+                    for i, a in enumerate(ARTICLES))
+    b.append('''<section class="section tight"><div class="container">
+%s
+<div class="grid g3">%s</div>
+</div></section>''' % (sechead("ARTICLES / 全部文章", '按主题，<span class="grad">逐篇阅读</span>',
+                              "每篇配一张数据表与真实案例配图，手机端阅读友好。"), cells))
+    b.append(cta_section())
+    return "".join(b)
+
+
+def p_article(a):
+    b = []
+    b.append(pagehero("建站观察", a["title"], a["lead"],
+                      [(a["tag"], ""), (a["date"], "pink"), ("数据 + 分析", "orange")],
+                      "INSIGHTS"))
+    # 数据表
+    th, td, rows = a["table"]
+    headcells = "".join("<th>%s</th>" % x for x in (th, td))
+    trs = "".join("<tr><td>%s</td><td>%s</td></tr>" % (x, y) for x, y in rows)
+    b.append('''<section class="section tight"><div class="container">
+<div class="article-body reveal">
+<p>%s</p>
+<table class="data-table"><thead><tr>%s</tr></thead><tbody>%s</tbody></table>
+</div></div></section>''' % (a["lead"], headcells, trs))
+    # 正文分节，配图穿插
+    imgs = list(a["imgs"])
+    for i, (h2, para) in enumerate(a["sections"]):
+        fig = ""
+        if imgs and i in (0, len(a["sections"]) - 1):
+            src, alt = imgs.pop(0)
+            fig = ('<figure class="article-figure"><img src="%s" alt="%s" loading="eager">'
+                   '<figcaption>%s</figcaption></figure>' % (src, alt, alt))
+        b.append('''<section class="section tight"><div class="container">
+<div class="article-body reveal">
+<h3>%s</h3><p>%s</p>%s
+</div></div></section>''' % (h2, para, fig))
+    # 结语
+    b.append('''<section class="section tight"><div class="container">
+<div class="article-body article-end reveal"><p>%s</p></div>
+</div></section>''' % a["ending"])
+    # 相关阅读
+    others = [x for x in ARTICLES if x["stem"] != a["stem"]]
+    recs = "".join('''<a class="card glass reveal d%d" href="%s.html" style="display:block">
+<div class="ico">%s</div><h3 class="h3">%s</h3><p>%s</p></a>'''
+                   % (i % 2, x["stem"], icon("pen"), x["title"], x["tag"])
+                   for i, x in enumerate(others))
+    b.append('''<section class="section tight"><div class="container">
+%s<div class="grid g2">%s</div>
+</div></section>''' % (sechead("MORE / 相关阅读", '继续了解，<span class="blue">建站与优化</span>'), recs))
     b.append(cta_section())
     return "".join(b)
 
@@ -1295,6 +1381,22 @@ PAGES = [
      "极站 GOSITE 网站地图：首页、网站建设、商城小程序、成功案例、服务亮点、价格套餐、联系我们与网站地图八个栏目入口，另有 7 个线上站点的设计讲解页，覆盖构思、框架、风格、配色与 SEO 剖析；同时提供 sitemap.xml 与 robots.txt。",
      "网站地图,站点地图,sitemap,极站 GOSITE,网站设计讲解,页面索引,网站案例剖析", "sitemap", p_sitemap),
 ]
+
+
+PAGES.append((
+    "insights.html", "建站观察｜SEO、GEO 与官网成本文章",
+    "极站 GOSITE 建站观察：围绕中小企业官网建设与获客，结合公开数据梳理 AI 搜索与 GEO、官网结构优化、年度预算成本等话题，每篇附数据表与可执行建议。",
+    "建站观察,SEO优化,GEO优化,AI搜索,官网结构,建站成本,网站代运营", "insights", p_insights))
+
+for _a in ARTICLES:
+    PAGES.append((
+        _a["stem"] + ".html",
+        _a["title"] + "｜建站观察",
+        _a["desc"] + " 极站 GOSITE 建站观察系列。",
+        _a["keywords"] + ",建站观察",
+        _a["stem"],
+        (lambda a=_a: p_article(a)),
+    ))
 
 
 for _i, _c in enumerate(CASES):

@@ -13,10 +13,8 @@ ROOT = r"D:\项目管理文件夹\2026-11-08-11-48-17"
 DIST = os.path.join(ROOT, "dist")
 os.makedirs(DIST, exist_ok=True)
 
-PAGES = ["index.html", "website.html", "miniprogram.html", "cases.html",
-         "service.html", "pricing.html", "contact.html", "sitemap.html"]
-
 site_files = set(os.path.basename(p) for p in glob.glob(os.path.join(ROOT, "*.html")))
+PAGES = sorted(site_files)
 for page in PAGES:
     soup = BeautifulSoup(io.open(os.path.join(ROOT, page), encoding="utf-8").read(),
                          "html.parser")

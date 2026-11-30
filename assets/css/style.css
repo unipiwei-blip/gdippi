@@ -603,10 +603,10 @@ table.tbl th,table.tbl td{text-align:center}
 }
 
 /* ---------- 第十二轮：紧凑页脚（四栏等宽居中不变，桌面端高度控制在 380px 内） ---------- */
-.footer-top{padding:24px 0 16px;gap:26px}
-.footer-about{margin-top:10px;line-height:1.7;font-size:12.5px}
-.footer h4{margin-bottom:10px}
-.footer li{margin-bottom:5px;line-height:1.55}
+.footer-top{padding:18px 0 12px;gap:26px}
+.footer-about{margin-top:8px;line-height:1.6;font-size:12.5px}
+.footer h4{margin-bottom:8px}
+.footer li{margin-bottom:3px;line-height:1.5}
 .footer-qr{width:92px;height:92px;margin:0 auto 8px;padding:4px}
 .footer-contact{line-height:1.6}
 .footer-contact b{font-size:14px}
@@ -619,3 +619,24 @@ table.tbl th,table.tbl td{text-align:center}
 
 /* 微信分享卡片首图：移出视口但不隐藏，供爬虫抓图，不改可见布局 */
 .wx-share-thumb{position:absolute;top:0;left:-9999px;width:300px;height:300px;pointer-events:none;z-index:-1}
+
+/* 第十五轮：建站观察文章正文 —— 连续排版、标题与正文段首统一缩进 */
+.article-body{max-width:860px;margin:0 auto;color:var(--ink);font-size:16px;line-height:1.9}
+.article-body p{margin:0 0 18px;text-indent:2em;text-align:justify}
+.article-body h2,.article-body h3,.article-body h4{font-size:20px;font-weight:800;margin:26px 0 14px;
+  text-indent:2em;line-height:1.6;color:var(--ink);border-left:0}
+.article-body h3{font-size:19px}
+.article-body .data-table{width:100%;border-collapse:collapse;margin:14px 0 22px;font-size:14.5px;text-align:center}
+.article-body .data-table th,.article-body .data-table td{border:1px solid rgba(120,150,210,.35);padding:10px 8px}
+.article-body .data-table th{background:rgba(26,107,255,.10);font-weight:800;color:var(--blue)}
+.article-body .data-table td{color:var(--muted)}
+.article-figure{margin:22px auto;text-align:center}
+.article-figure img{max-width:100%;height:auto;border-radius:14px;box-shadow:0 12px 40px rgba(16,42,92,.16)}
+.article-figure figcaption{margin-top:8px;font-size:13px;color:var(--muted);text-align:center}
+.article-end p{color:var(--muted)}
+@media(max-width:640px){
+  .article-body{font-size:15px}
+  .article-body h2,.article-body h3{font-size:17px}
+  .article-body .data-table{font-size:12.5px}
+  .article-body .data-table th,.article-body .data-table td{padding:7px 4px}
+}
