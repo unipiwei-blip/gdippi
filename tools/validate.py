@@ -7,7 +7,8 @@ from bs4 import BeautifulSoup
 ROOT = r"D:\项目管理文件夹\2026-11-08-11-48-17"
 PAGES = ["index.html", "website.html", "miniprogram.html", "cases.html",
          "service.html", "pricing.html", "contact.html", "sitemap.html",
-         "insights.html", "article-geo-search.html", "article-site-structure.html", "article-site-budget.html"]
+         "insights.html", "article-geo-search.html", "article-site-structure.html", "article-site-budget.html",
+         "article-geo-shakeout.html", "article-ai-builder-boundary.html", "article-trust-by-numbers.html"]
 PAGES += ["case-shanghui.html", "case-cailie.html", "case-baydea.html", "case-jianzhuo.html", "case-guanxiang.html", "case-niling.html", "case-leiyiming.html"]
 NAV = set(PAGES) | {"sitemap.xml", "robots.txt", "CNAME"}
 ALL_CASE_SITES = ["zyyous.com", "91cailie.com", "baydea.com", "dgjzkj.com",

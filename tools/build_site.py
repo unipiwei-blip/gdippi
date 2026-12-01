@@ -1193,8 +1193,8 @@ def p_contact():
 def p_sitemap():
     b = []
     b.append(pagehero("网站地图", '全站内容，<span class="blue">一页看全</span>',
-                      "极站 GOSITE 的栏目、服务、案例设计讲解与建站观察文章集中在这里，共 19 个页面，方便快速查找。",
-                      [("9 个栏目页", ""), ("7 个设计讲解", "pink"), ("3 篇建站观察", "orange")],
+                      "极站 GOSITE 的栏目、服务、案例设计讲解与建站观察文章集中在这里，共 %d 个页面，方便快速查找。" % (16 + len(ARTICLES)),
+                      [("9 个栏目页", ""), ("7 个设计讲解", "pink"), ("%d 篇建站观察" % len(ARTICLES), "orange")],
                       "SITE MAP"))
     entries = [
         ("首页", "index.html", "品牌定位、主营业务与案例", "layout"),
@@ -1236,12 +1236,12 @@ def p_sitemap():
         % (i % 4, a["stem"], icon("pen"), a["title"], a["tag"])
         for i, a in enumerate(ARTICLES))
     post_cards += ('''<a class="card glass reveal" href="insights.html" style="display:block">
-<div class="ico">%s</div><h3 class="h3">全部文章</h3><p>3 篇 SEO 与 GEO 观察</p></a>''' % icon("grid"))
+<div class="ico">%s</div><h3 class="h3">全部文章</h3><p>%d 篇 SEO 与 GEO 观察</p></a>''' % (icon("grid"), len(ARTICLES)))
     b.append('''<section class="section tight"><div class="container">
 %s
 <div class="grid g4">%s</div>
-</div></section>''' % (sechead("INSIGHTS / 建站观察", '三篇文章，<span class="blue">有数据有分析</span>',
-                             "AI 搜索、官网结构与年度预算，围绕中小企业建站关切展开。"), post_cards))
+</div></section>''' % (sechead("INSIGHTS / 建站观察", '%d 篇文章，<span class="blue">有数据有分析</span>' % len(ARTICLES),
+                             "AI 搜索、官网结构、年度预算与可信度设计，围绕中小企业建站关切展开。"), post_cards))
 
     b.append('''<section class="section tight"><div class="container">
 <div class="mini-card glass reveal" style="text-align:center">
@@ -1256,7 +1256,7 @@ def p_insights():
     b = []
     b.append(pagehero("建站观察", '建站这件事，<span class="blue">用数据说清楚</span>',
                       "围绕中小企业建站的真实关切，结合公开数据与趋势，梳理可落地的判断方法。",
-                      [("3 篇文章", ""), ("SEO / GEO", "pink"), ("成本与结构", "orange")],
+                      [("%d 篇文章" % len(ARTICLES), ""), ("SEO / GEO", "pink"), ("案例与趋势", "orange")],
                       "INSIGHTS"))
     cells = "".join('''<a class="card glass reveal d%d" href="%s.html" style="display:block">
 <div class="ico">%s</div><h3 class="h3">%s</h3><p>%s</p>
