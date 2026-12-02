@@ -22,7 +22,7 @@ PAGES = [
     ("contact.html", "0.7", "monthly"),
     ("sitemap.html", "0.4", "monthly"),
 ]
-PAGES += [("insights.html", "0.7", "weekly"), ("article-geo-search.html", "0.6", "monthly"), ("article-site-structure.html", "0.6", "monthly"), ("article-site-budget.html", "0.6", "monthly"), ("article-geo-shakeout.html", "0.6", "monthly"), ("article-ai-builder-boundary.html", "0.6", "monthly"), ("article-trust-by-numbers.html", "0.6", "monthly")]
+PAGES += [("insights.html", "0.7", "weekly"), ("article-geo-search.html", "0.6", "monthly"), ("article-site-structure.html", "0.6", "monthly"), ("article-site-budget.html", "0.6", "monthly"), ("article-geo-shakeout.html", "0.6", "monthly"), ("article-ai-builder-boundary.html", "0.6", "monthly"), ("article-trust-by-numbers.html", "0.6", "monthly"), ("article-static-speed.html", "0.6", "monthly"), ("article-annual-package.html", "0.6", "monthly")]
 PAGES += [("case-shanghui.html", "0.7", "monthly"), ("case-cailie.html", "0.7", "monthly"), ("case-baydea.html", "0.7", "monthly"), ("case-jianzhuo.html", "0.7", "monthly"), ("case-guanxiang.html", "0.7", "monthly"), ("case-niling.html", "0.7", "monthly"), ("case-leiyiming.html", "0.7", "monthly")]
 
 FONT_BOLD = "C:/Windows/Fonts/msyhbd.ttc"

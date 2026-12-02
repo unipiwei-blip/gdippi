@@ -186,6 +186,11 @@ def head(title, desc, keywords):
     is_article = page.startswith("article-")
     is_post = is_case or is_article
     today = datetime.date.today().isoformat()
+    date_pub = today
+    if is_article:
+        _pub = next((x for x in ARTICLES if x["stem"] == page), None)
+        if _pub:
+            date_pub = _pub["date"]
     graph = [
         {"@type": "Organization", "@id": org_id, "name": BRAND, "url": SITE_URL,
          "logo": {"@type": "ImageObject", "url": SITE_URL + "assets/img/logo.png"},
@@ -203,7 +208,7 @@ def head(title, desc, keywords):
         {"@type": "WebPage", "@id": url + "#webpage", "url": url,
          "name": title + " | " + BRAND, "description": desc,
          "isPartOf": {"@id": SITE_URL + "#website"}, "about": {"@id": org_id},
-         "inLanguage": "zh-CN", "dateModified": today,
+         "inLanguage": "zh-CN", "datePublished": date_pub, "dateModified": today,
          "primaryImageOfPage": {"@type": "ImageObject", "url": og}},
     ]
     crumbs = [{"@type": "ListItem", "position": 1, "name": "首页", "item": SITE_URL}]
@@ -255,7 +260,6 @@ def head(title, desc, keywords):
 <title>%(title)s | %(brand)s</title>
 <meta name="description" content="%(desc)s">
 <meta name="keywords" content="%(keywords)s">
-<meta name="author" content="%(brand)s">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
 <meta name="baidu-site-verification" content="codeva-TuJ6gRj8il">
 <link rel="canonical" href="%(url)s">
