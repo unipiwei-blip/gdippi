@@ -5,7 +5,10 @@ sitemap lastmod 取各页面文件的真实修改日期；robots 明确放行 as
 """
 import os
 import datetime
-import numpy as np
+try:
+    import numpy as np
+except ImportError:
+    np = None
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = r"D:\项目管理文件夹\2026-11-08-11-48-17"
@@ -25,6 +28,7 @@ PAGES = [
 PAGES += [("article-ops-monthly-checklist.html", "0.6", "monthly"), ("article-franchise-site-consistency.html", "0.6", "monthly")]
 PAGES += [("insights.html", "0.7", "weekly"), ("article-geo-search.html", "0.6", "monthly"), ("article-site-structure.html", "0.6", "monthly"), ("article-site-budget.html", "0.6", "monthly"), ("article-geo-shakeout.html", "0.6", "monthly"), ("article-ai-builder-boundary.html", "0.6", "monthly"), ("article-trust-by-numbers.html", "0.6", "monthly"), ("article-static-speed.html", "0.6", "monthly"), ("article-annual-package.html", "0.6", "monthly")]
 PAGES += [("article-icp-filing.html", "0.6", "monthly"), ("article-site-migration.html", "0.6", "monthly")]
+PAGES += [("article-site-images.html", "0.6", "monthly"), ("article-domain-hosting.html", "0.6", "monthly")]
 PAGES += [("case-shanghui.html", "0.7", "monthly"), ("case-cailie.html", "0.7", "monthly"), ("case-baydea.html", "0.7", "monthly"), ("case-jianzhuo.html", "0.7", "monthly"), ("case-guanxiang.html", "0.7", "monthly"), ("case-niling.html", "0.7", "monthly"), ("case-leiyiming.html", "0.7", "monthly")]
 
 FONT_BOLD = "C:/Windows/Fonts/msyhbd.ttc"
@@ -93,7 +97,10 @@ def file_lastmod(path):
 
 
 def main():
-    make_og_image()
+    if np is not None:
+        make_og_image()
+    else:
+        print("numpy unavailable; keep existing og-image.png")
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path, priority, freq in PAGES:
