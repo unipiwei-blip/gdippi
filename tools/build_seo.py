@@ -1,8 +1,14 @@
 # -*- coding: utf-8 -*-
-"""生成 SEO 与 GitHub Pages 发布文件：分享图 / sitemap.xml / robots.txt / CNAME / .nojekyll"""
+"""生成 SEO 与 GitHub Pages 发布文件：分享图 / sitemap.xml / robots.txt / CNAME / .nojekyll
+
+sitemap lastmod 取各页面文件的真实修改日期；robots 明确放行 assets、屏蔽工具与打包目录。
+"""
 import os
 import datetime
-import numpy as np
+try:
+    import numpy as np
+except ImportError:
+    np = None
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = r"D:\项目管理文件夹\2026-11-08-11-48-17"
@@ -13,12 +19,17 @@ PAGES = [
     ("", "1.0", "daily"),
     ("website.html", "0.9", "weekly"),
     ("miniprogram.html", "0.9", "weekly"),
-    ("cases.html", "0.8", "weekly"),
+    ("cases.html", "0.9", "weekly"),
     ("service.html", "0.8", "weekly"),
     ("pricing.html", "0.9", "weekly"),
     ("contact.html", "0.7", "monthly"),
-    ("sitemap.html", "0.5", "monthly"),
+    ("sitemap.html", "0.4", "monthly"),
 ]
+PAGES += [("article-ops-monthly-checklist.html", "0.6", "monthly"), ("article-franchise-site-consistency.html", "0.6", "monthly")]
+PAGES += [("insights.html", "0.7", "weekly"), ("article-geo-search.html", "0.6", "monthly"), ("article-site-structure.html", "0.6", "monthly"), ("article-site-budget.html", "0.6", "monthly"), ("article-geo-shakeout.html", "0.6", "monthly"), ("article-ai-builder-boundary.html", "0.6", "monthly"), ("article-trust-by-numbers.html", "0.6", "monthly"), ("article-static-speed.html", "0.6", "monthly"), ("article-annual-package.html", "0.6", "monthly")]
+PAGES += [("article-icp-filing.html", "0.6", "monthly"), ("article-site-migration.html", "0.6", "monthly")]
+PAGES += [("article-site-images.html", "0.6", "monthly"), ("article-domain-hosting.html", "0.6", "monthly")]
+PAGES += [("case-shanghui.html", "0.7", "monthly"), ("case-cailie.html", "0.7", "monthly"), ("case-baydea.html", "0.7", "monthly"), ("case-jianzhuo.html", "0.7", "monthly"), ("case-guanxiang.html", "0.7", "monthly"), ("case-niling.html", "0.7", "monthly"), ("case-leiyiming.html", "0.7", "monthly")]
 
 FONT_BOLD = "C:/Windows/Fonts/msyhbd.ttc"
 FONT_REG = "C:/Windows/Fonts/msyh.ttc"
@@ -77,17 +88,37 @@ def write_text(name, content):
     print("written", name)
 
 
+def file_lastmod(path):
+    """按页面文件的真实修改日期写 lastmod；全站页脚同步后重跑生成器即为生成当天。"""
+    p = os.path.join(ROOT, path or "index.html")
+    if os.path.exists(p):
+        return datetime.date.fromtimestamp(os.path.getmtime(p)).isoformat()
+    return TODAY
+
+
 def main():
-    make_og_image()
+    if np is not None:
+        make_og_image()
+    else:
+        print("numpy unavailable; keep existing og-image.png")
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path, priority, freq in PAGES:
         lines.append("  <url><loc>%s%s</loc><lastmod>%s</lastmod>"
                      "<changefreq>%s</changefreq><priority>%s</priority></url>"
-                     % (SITE, path, TODAY, freq, priority))
+                     % (SITE, path, file_lastmod(path), freq, priority))
     lines.append("</urlset>")
     write_text("sitemap.xml", "\n".join(lines) + "\n")
-    write_text("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n" % SITE)
+
+    # 显式放行通用爬虫、百度、谷歌抓取 /assets/；404.html 与站长验证文件不屏蔽
+    agent_block = ("User-agent: %s\n"
+                   "Allow: /\n"
+                   "Allow: /assets/\n"
+                   "Disallow: /tools/\n"
+                   "Disallow: /dist/\n")
+    robots = "\n".join(agent_block % ua for ua in ("*", "Baiduspider", "Googlebot"))
+    robots += "\nSitemap: %ssitemap.xml\nHost: %s\n" % (SITE, SITE.rstrip("/"))
+    write_text("robots.txt", robots)
     write_text("CNAME", "gd.ippi.com.cn\n")
     write_text(".nojekyll", "")
 

@@ -1,4 +1,20 @@
 User-agent: *
 Allow: /
+Allow: /assets/
+Disallow: /tools/
+Disallow: /dist/
+
+User-agent: Baiduspider
+Allow: /
+Allow: /assets/
+Disallow: /tools/
+Disallow: /dist/
+
+User-agent: Googlebot
+Allow: /
+Allow: /assets/
+Disallow: /tools/
+Disallow: /dist/
 
 Sitemap: https://gd.ippi.com.cn/sitemap.xml
+Host: https://gd.ippi.com.cn

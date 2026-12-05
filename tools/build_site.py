@@ -6,11 +6,67 @@
 """
 import os
 import json
+import datetime
+import html
+from case_details import CASE_DETAILS
+from site_articles import ARTICLES
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BRAND = "极站 GOSITE"
 SLOGAN = "快官网上线与代运营服务"
 SITE_URL = "https://gd.ippi.com.cn/"
+CASES = [
+    {
+        "stem": "case-shanghui", "name": "广东省湖南攸县商会", "url": "https://www.zyyous.com/",
+        "tag": "商协会门户", "gtag": "商协会门户",
+        "points": ["商会简介", "六大服务体系", "商会动态", "大攸商商城", "多二维码触点"],
+        "short": "以「抱团取暖 · 共谋发展」为主视觉，把简介、服务体系、动态资讯与线上商城入口分层呈现。",
+        "desc": "成立于 2013 年的异地商会门户。首页用「抱团取暖 · 共谋发展」立住主旨，向下依次是数据成绩、商会简介、六大服务体系、动态资讯、官方线上商城与多触点二维码。",
+    },
+    {
+        "stem": "case-cailie", "name": "才猎天下大数据", "url": "https://www.91cailie.com/",
+        "tag": "教育实训 / 转化型官网", "gtag": "教育实训",
+        "points": ["四大实训营", "核心优势", "学员故事", "常见问题", "试学预约"],
+        "short": "围绕课程矩阵搭建转化型首页：数据成绩、课程卡片、优势说明与咨询二维码层层递进。",
+        "desc": "2008 年创立于深圳的 AI 人才实训基地。站点以四大实训营卡片为主线，配合就业数据、核心优势、学员故事与 FAQ，最终落到试学预约与咨询二维码。",
+    },
+    {
+        "stem": "case-baydea", "name": "湾区（广东）数字经济研究院", "url": "https://www.baydea.com/",
+        "tag": "研究院 / 智库", "gtag": "研究院 / 智库",
+        "points": ["五大业务板块", "服务项目", "生态网络", "研究院动态", "合作洽谈"],
+        "short": "把数字经济、产业学院、跨境电商、人工智能、国际教育五大板块拆成清晰栏目，逐层呈现。",
+        "desc": "面向政校企的数字经济研究院。把数字经济、产业学院、跨境电商、人工智能、国际教育拆成五大板块，服务项目、生态网络、动态与合作入口层层展开。",
+    },
+    {
+        "stem": "case-jianzhuo", "name": "建卓科技", "url": "https://www.dgjzkj.com/",
+        "tag": "综合节能服务", "gtag": "节能科技",
+        "points": ["节能减排", "能源管理系统", "节能风机技改", "吸收式热泵", "项目案例"],
+        "short": "以「节能降碳、降本增效」为主旨，把一体服务链、六步流程与三条技术主线拆成清晰栏目。",
+        "desc": "面向企业用能场景的综合节能服务商。首页以「节能降碳、降本增效」立住主旨，依次展开节能数据、企业定位、六步服务流程、三条技术主线（能源管理系统 / 节能风机技改 / 吸收式热泵）、项目案例与常见问题。",
+    },
+    {
+        "stem": "case-guanxiang", "name": "莞湘投资咨询", "url": "https://www.touzs.com/",
+        "tag": "投融资咨询", "gtag": "投融资咨询",
+        "points": ["三大板块", "九项业务", "六步闭环", "客户反馈", "合规说明"],
+        "short": "把三大板块、九项标准化业务与六步服务流程做成结构化页面，信息密度高但不乱。",
+        "desc": "立足东莞的投融资咨询服务机构。站点以「让每一笔资金都找到最优路径」开篇，把个人融资、企业融资、投资咨询三大板块与九项标准化业务逐项展开，配六步服务闭环、客户反馈与合规 FAQ。",
+    },
+    {
+        "stem": "case-niling", "name": "逆龄韶华生命科技", "url": "https://www.365ls.cn/",
+        "tag": "生命科技 / 健康产业", "gtag": "生命科技",
+        "points": ["负熵科学", "四层产业逻辑", "负熵小米", "发展脉络", "新闻资讯"],
+        "short": "从科学底座、产业逻辑到核心主食产品与品牌动态，用清晰层级讲清一个新品类。",
+        "desc": "以负熵科学为理论底座的生命科技企业。首页用「以负熵重构生命秩序」立题，向下依次是科学底座、六条竞争优势、四层产业逻辑链、核心产品负熵小米、发展脉络、新闻资讯与合作入口。",
+    },
+    {
+        "stem": "case-leiyiming", "name": "雷一鸣工作室", "url": "https://www.oals.cn/",
+        "tag": "教育 / 育人平台", "gtag": "教育工作室",
+        "points": ["三育人模式", "六项服务", "五步育人路径", "主理人", "工作室实景"],
+        "short": "以「立德树人 · 陪伴成长」为主旨，把育人特色、服务方向、路径与工作室实景分层呈现。",
+        "desc": "以大学生思想政治教育为核心的综合性育人平台。站点围绕「立德树人 · 陪伴成长」，展开平台概览、六条育人特色、两类服务方向、五步育人路径、六项服务体系、主理人介绍与工作室实景。",
+    },
+]
+
 
 # ---------------------------------------------------------------- 图标
 P = {
@@ -90,7 +146,35 @@ NAV = [
     ("服务亮点", "service.html", "service"),
     ("价格套餐", "pricing.html", "pricing"),
     ("联系我们", "contact.html", "contact"),
+    ("建站观察", "insights.html", "insights"),
 ]
+
+
+FAQ_COLLECTOR = {}
+
+
+EXTRA_FRIENDS = [
+    ("AI建站-跨境极站", "https://www.gosite.com.cn/"),
+    ("莞促集团", "https://www.guancu.com/"),
+    ("东莞市常平个体私营企业协会", "https://www.ichangping.cn/"),
+]
+
+
+SHARE_IMAGE_URL = SITE_URL + "assets/img/share-site.jpg"
+
+
+def share_image_url(page=None):
+    """全站统一固定分享图的 HTTPS 绝对地址。"""
+    return SHARE_IMAGE_URL
+
+
+def share_summary(desc, limit=60):
+    """摘要取描述前 60 字，收在最后一个完整分句并去掉结尾标点。"""
+    s = desc[:limit]
+    for i in range(len(s) - 1, max(limit // 2, 0), -1):
+        if s[i] in "，。；！？":
+            return s[:i].rstrip("，。；、：！？,.;:!? 　")
+    return s.rstrip("，。；、：！？,.;:!? 　")
 
 
 def head(title, desc, keywords):
@@ -98,6 +182,15 @@ def head(title, desc, keywords):
     url = SITE_URL + ("" if page == "index" else page + ".html")
     og = SITE_URL + "assets/img/og-image.png"
     org_id = SITE_URL + "#organization"
+    is_case = page.startswith("case-")
+    is_article = page.startswith("article-")
+    is_post = is_case or is_article
+    today = datetime.date.today().isoformat()
+    date_pub = today
+    if is_article:
+        _pub = next((x for x in ARTICLES if x["stem"] == page), None)
+        if _pub:
+            date_pub = _pub["date"]
     graph = [
         {"@type": "Organization", "@id": org_id, "name": BRAND, "url": SITE_URL,
          "logo": {"@type": "ImageObject", "url": SITE_URL + "assets/img/logo.png"},
@@ -109,17 +202,56 @@ def head(title, desc, keywords):
          "provider": {"@id": org_id}, "areaServed": "中国",
          "description": "纯静态官网最快当天上线，改稿当天发布，全年代运营维护更新；同步提供微信商城小程序搭建。",
          "offers": {"@type": "Offer", "price": "399", "priceCurrency": "CNY",
-                    "description": "限时价，仅限前 10 名且资料齐全；标准价 998 元 / 年"}},
+                    "url": SITE_URL + "pricing.html",
+                    "availability": "https://schema.org/InStock",
+                    "description": "限时价，仅限每月前 10 名顾客且资料齐全；标准价 998 元 / 年"}},
+        {"@type": "WebPage", "@id": url + "#webpage", "url": url,
+         "name": title + " | " + BRAND, "description": desc,
+         "isPartOf": {"@id": SITE_URL + "#website"}, "about": {"@id": org_id},
+         "inLanguage": "zh-CN", "datePublished": date_pub, "dateModified": today,
+         "primaryImageOfPage": {"@type": "ImageObject", "url": og}},
     ]
     crumbs = [{"@type": "ListItem", "position": 1, "name": "首页", "item": SITE_URL}]
-    if page != "index":
+    if is_case:
+        crumbs.append({"@type": "ListItem", "position": 2, "name": "成功案例",
+                       "item": SITE_URL + "cases.html"})
+        crumbs.append({"@type": "ListItem", "position": 3,
+                       "name": next(c["name"] for c in CASES if c["stem"] == page) + " 设计讲解",
+                       "item": url})
+    elif is_article:
+        _a = next(a for a in ARTICLES if a["stem"] == page)
+        crumbs.append({"@type": "ListItem", "position": 2, "name": "建站观察",
+                       "item": SITE_URL + "insights.html"})
+        crumbs.append({"@type": "ListItem", "position": 3, "name": _a["title"], "item": url})
+    elif page != "index":
         label = next((t for t, u, k in NAV if k == page), "网站地图")
         crumbs.append({"@type": "ListItem", "position": 2, "name": label, "item": url})
     graph.append({"@type": "BreadcrumbList", "itemListElement": crumbs})
+    if page in FAQ_COLLECTOR:
+        graph.append({"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q,
+             "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in FAQ_COLLECTOR[page]]})
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph},
                     ensure_ascii=False, separators=(",", ":"))
+    share_url = share_image_url()
+    short_desc = share_summary(desc) if is_post else desc
+    esc_short = html.escape(short_desc, quote=True)
+    ogdesc = esc_short if is_post else desc
+    og_img = share_url
+    og_w, og_h = "400", "400"
+    og_itype = "image/jpeg"
+    itemprop = ('<meta itemprop="name" content="%s">\n'
+                '<meta itemprop="description" content="%s">\n'
+                '<meta itemprop="image" content="%s">\n'
+                % (html.escape(title + " | " + BRAND, quote=True),
+                   esc_short, share_url))
     d = dict(title=title, brand=BRAND, desc=desc, keywords=keywords,
-             url=url, og=og, ld=ld, page=page)
+             url=url, og=og, ld=ld, page=page,
+             ogtype="article" if is_post else "website",
+             ogalt=title + " | " + BRAND,
+             ogdesc=ogdesc, ogimg=og_img, ogw=og_w, ogh=og_h,
+             ogitype=og_itype, itemprop=itemprop)
     return '''<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -128,22 +260,25 @@ def head(title, desc, keywords):
 <title>%(title)s | %(brand)s</title>
 <meta name="description" content="%(desc)s">
 <meta name="keywords" content="%(keywords)s">
-<meta name="author" content="%(brand)s">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="baidu-site-verification" content="codeva-TuJ6gRj8il">
 <link rel="canonical" href="%(url)s">
-<meta property="og:type" content="website">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml">
+<meta property="og:type" content="%(ogtype)s">
 <meta property="og:site_name" content="%(brand)s">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="%(title)s | %(brand)s">
-<meta property="og:description" content="%(desc)s">
+<meta property="og:description" content="%(ogdesc)s">
 <meta property="og:url" content="%(url)s">
-<meta property="og:image" content="%(og)s">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="%(ogimg)s">
+<meta property="og:image:type" content="%(ogitype)s">
+<meta property="og:image:width" content="%(ogw)s">
+<meta property="og:image:height" content="%(ogh)s">
+<meta property="og:image:alt" content="%(ogalt)s">
+%(itemprop)s<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="%(title)s | %(brand)s">
-<meta name="twitter:description" content="%(desc)s">
-<meta name="twitter:image" content="%(og)s">
+<meta name="twitter:description" content="%(ogdesc)s">
+<meta name="twitter:image" content="%(ogimg)s">
 <meta name="theme-color" content="#1a6bff">
 <link rel="icon" href="favicon.ico" type="image/x-icon">
 <link rel="apple-touch-icon" href="assets/img/icon-192.png">
@@ -157,7 +292,7 @@ def head(title, desc, keywords):
 
 def topbar():
     return '''<div class="topbar"><div class="container">
-<span><i class="spark"></i><b>限时福利</b>　399 元仅限前 10 名且资料齐全<span class="hide-sm">　|　标准价 998 元 / 年，先看设计稿满意再付款</span></span>
+<span><i class="spark"></i><b>限时福利</b>　399 元仅限每月前 10 名顾客且资料齐全<span class="hide-sm">　|　标准价 998 元 / 年，先看设计稿满意再付款</span></span>
 <a href="contact.html#consult">立即扫码咨询 &rarr;</a>
 </div></div>
 '''
@@ -169,7 +304,8 @@ def navbar():
         for label, url, key in NAV)
     return '''<header class="nav"><div class="container">
 <a class="brand" href="index.html" aria-label="%s 首页">
-<img src="assets/img/logo.png" alt="%s LOGO"><span class="brand-txt"><strong>极站</strong><span>GOSITE</span></span></a>
+<img src="assets/img/logo.png" alt="%s LOGO"><span class="brand-txt"><strong>极站</strong><span>GDiis</span></span></a>
+<span class="brand-slogan">官网快上线 · 全年有人管</span>
 <nav class="nav-menu" aria-label="主导航">%s</nav>
 <a class="btn btn-primary nav-cta" href="contact.html#consult">%s 扫码咨询</a>
 <button class="menu-btn" aria-label="展开导航菜单" aria-expanded="false"><i></i></button>
@@ -178,17 +314,15 @@ def navbar():
 
 
 def footer():
-    cols = "".join('<li><a href="%s">%s</a></li>' % (u, t) for t, u, _ in NAV)
-    friends = [
-        ("广东省湖南攸县商会", "https://www.zyyous.com/"),
-        ("才猎天下大数据", "https://www.91cailie.com/"),
-        ("湾区（广东）数字经济研究院", "https://www.baydea.com/"),
-    ]
-    friend_links = "".join('<a href="%s" target="_blank" rel="noopener">%s</a>' % (u, t) for t, u in friends)
+    cols = "".join('<li><a href="%s">%s</a></li>' % (u, t) for t, u, k in NAV if k != "index")
+    friend_links = "".join('<a href="%s" target="_blank" rel="noopener">%s</a>' % (c["url"], c["name"])
+                            for c in CASES)
+    friend_links += "".join('<a href="%s" target="_blank" rel="noopener">%s</a>' % (u, t)
+                            for t, u in EXTRA_FRIENDS)
     return '''<footer class="footer"><div class="container">
 <div class="footer-top">
 <div>
-<a class="brand" href="index.html"><img src="assets/img/logo.png" alt="%s LOGO"><span class="brand-txt"><strong>极站</strong><span>GOSITE</span></span></a>
+<a class="brand" href="index.html"><img src="assets/img/logo.png" alt="%s LOGO"><span class="brand-txt"><strong>极站</strong><span>GDiis</span></span></a>
 <p class="footer-about">%s。纯静态官网最快当天上线，改稿当天发布，全年内容更新有人管；商城小程序同步搭建，让企业在微信里也能把生意做起来。</p>
 <div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
 <span class="pill" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.22)">399 元包年</span>
@@ -217,14 +351,16 @@ def footer():
 <a href="https://www.gdiis.com" target="_blank" rel="noopener"><img src="assets/img/gdiis-logo.png" alt="创享互联 GDIIS" loading="lazy"> GDIIS · 创享互联</a>
 </div>
 <div class="footer-bottom"><span>&copy; <span data-year>2026</span> %s · %s</span>
-<span>专注中小企业：官网快上线 · 内容代运营 · 商城小程序</span></div>
+<span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">粤ICP备2024239047号</a> · 专注中小企业：官网快上线 · 内容代运营 · 商城小程序</span></div>
 </div></footer>
 ''' % (BRAND, SLOGAN, cols, friend_links, BRAND, SLOGAN)
 
 def wrap(title, desc, keywords, active, body):
     global PAGE_KEY
     PAGE_KEY = active
-    return (head(title, desc, keywords) + topbar() + navbar() +
+    thumb = ('<img class="wx-share-thumb" src="%s" alt="" width="300" height="300" aria-hidden="true">\n'
+             % share_image_url())
+    return (head(title, desc, keywords) + thumb + topbar() + navbar() +
             "<main>\n" + body + "\n</main>\n" + footer() + "</body>\n</html>\n")
 
 
@@ -264,7 +400,7 @@ def qr_card():
 <img src="assets/img/qrcode.png" alt="微信扫码咨询二维码">
 <h4>微信扫码 · 先聊需求</h4>
 <p>扫码说明行业、栏目与上线时间<br>我们出方案与首页设计稿</p>
-<span class="qr-badge">%s 前 10 名：设计满意再付款</span>
+<span class="qr-badge">%s 每月前 10 名：设计满意再付款</span>
 </div>''' % icon("message", 13)
 
 
@@ -278,7 +414,7 @@ def cta_section(title=None, desc=None):
     return '''<section class="section tight"><div class="container">
 <div class="cta-dark reveal"><div class="cta-grid">
 <div>
-<span class="pill" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3)">%s 限时福利 · 限前 10 名咨询者</span>
+<span class="pill" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3)">%s 限时福利 · 每月限前 10 名顾客</span>
 <h2 style="margin-top:18px">%s</h2>
 <div class="price-big"><span class="cur">¥</span><span class="num">399</span><span class="unit">/ 年包干</span></div>
 <p style="margin-top:2px;font-weight:800">官网整站 + 全年代运营维护更新</p>
@@ -286,7 +422,7 @@ def cta_section(title=None, desc=None):
 <ul class="cta-checks">%s</ul>
 <div class="cta-actions"><a class="btn btn-white btn-lg" href="pricing.html">%s 查看套餐详情</a>
 <a class="btn btn-outline btn-lg" href="contact.html#consult">%s 扫码咨询</a></div>
-<p class="cta-note">标准价 998 元 / 年；399 元仅限前 10 名且资料齐全的咨询者。设计满意再付款，具体服务清单以咨询确认的方案为准。</p>
+<p class="cta-note">标准价 998 元 / 年；399 元仅限每月前 10 名顾客且资料齐全。设计满意再付款，具体服务清单以咨询确认的方案为准。</p>
 </div>
 %s
 </div></div></div></section>
@@ -294,6 +430,7 @@ def cta_section(title=None, desc=None):
 
 
 def faq(items):
+    FAQ_COLLECTOR[PAGE_KEY] = items
     return '<div class="faq">' + "".join(
         '<details class="faq-item reveal"><summary>%s</summary><p>%s</p></details>' % (q, a)
         for q, a in items) + '</div>'
@@ -308,8 +445,8 @@ def case_card(img, name, url, tag, points, desc, no):
 <div class="case-body">
 <div class="case-meta"><span class="tagx">%s</span><span class="url">%s</span></div>
 <h3><a href="%s" target="_blank" rel="noopener">%s</a></h3><p>%s</p><div class="case-points">%s</div>
-<div class="case-foot"><span class="no">CASE %s</span><a class="link-more" href="%s" target="_blank" rel="noopener">查看线上站点 %s</a></div>
-</div></article>''' % (img, name, url, name, icon("arrow", 13), tag, url, url, name, desc, pts, no, url, icon("arrow", 14))
+<div class="case-foot"><span class="no">CASE %s</span><a class="link-more" href="%s.html">设计讲解 %s</a></div>
+</div></article>''' % (img, name, url, name, icon("arrow", 13), tag, url, url, name, desc, pts, no, img, icon("arrow", 14))
 
 
 def flow(items):
@@ -373,7 +510,7 @@ def p_index():
 <a class="btn btn-ghost btn-lg" href="cases.html">%s 看真实案例</a></div>
 <div class="hero-trust">
 <div>%s <b>最快当天</b> 可上线</div><div>%s <b>399</b> 元包年</div>
-<div>%s <b>前 10 名</b> 满意再付款</div><div>%s <b>全年</b> 有人管更新</div>
+<div>%s <b>每月前 10 名</b> 满意再付款</div><div>%s <b>全年</b> 有人管更新</div>
 </div></div>
 %s
 </div></div></section>''' % (city_svg(), icon("rocket", 16), icon("arrow", 16),
@@ -395,7 +532,7 @@ def p_index():
 <div class="card glass reveal d2"><div class="ico cyan">%s</div><h3 class="h3">官网之外，补上小程序</h3><p>需要卖货、预约、会员、分销时，同步搭建微信商城小程序，让官网和微信里的生意连成一体。</p></div>
 </div>
 <div class="keywords">%s</div>
-</div></section>''' % (sechead("ONE LINE / 一句话说清", '建站不是交付一个文件，<span class="grad">是长期有人管</span>',
+</div></section>''' % (sechead("POSITIONING / 服务定位", '建站不是交付一个文件，<span class="grad">是长期有人管</span>',
                                "极站把「快速上线」和「代运营维护更新」打包成一项包年服务，适合不想养技术团队、又希望官网始终在线、内容常新的中小企业与机构。"),
                        icon("layers"), icon("bolt"), icon("cart"),
                        "".join('<span>%s</span>' % t for t in [
@@ -422,7 +559,7 @@ def p_index():
 <div class="grid g2">
 <article class="biz-card glass blue reveal"><div class="radial"></div>
 <div class="biz-ico">%s</div><div class="sub">FAST STATIC WEBSITE</div><h3>纯静态企业官网</h3>
-<p>把企业介绍、业务板块、案例、资讯、联系方式做成结构清楚的独立页面，导航栏目各自成页，PC 与手机都好看、都好找。</p>
+<p>企业介绍、业务板块、案例、资讯与联系方式按主题清晰呈现，PC 与手机端阅读顺畅，重点信息一目了然。</p>
 <ul class="biz-list">
 <li>%s 最快当天上线，栏目页面一次搭齐</li><li>%s 纯静态架构，秒开、易收录、更安全</li>
 <li>%s 文字图片随时改，改稿当天发布</li><li>%s 全年维护更新由我们代运营</li></ul>
@@ -447,7 +584,7 @@ def p_index():
                                "流程尽量短，沟通尽量少，把企业要准备的物料压到最少。"),
                        flow([
                            ("微信聊需求", "说清行业、栏目、参考站与上线时间，我们给出方案和报价。", "第 1 步 · 10 分钟"),
-                           ("出首页设计稿", "先出视觉稿与栏目结构，满意了再付款，限前 10 名咨询者。", "第 2 步 · 先看稿"),
+                           ("出首页设计稿", "先出视觉稿与栏目结构，满意了再付款，每月限前 10 名顾客。", "第 2 步 · 先看稿"),
                            ("资料一次收齐", "按清单提供文字、图片、LOGO、联系方式，我们来整理录入。", "第 3 步 · 你只提供资料"),
                            ("静态站上线", "页面制作、移动端适配、域名解析与 HTTPS 配置，最快当天可上线。", "第 4 步 · 当天"),
                            ("全年代运营", "后续改稿、加栏目、发资讯、做活动页，发需求我们来完成。", "第 5 步 · 全年"),
@@ -455,23 +592,14 @@ def p_index():
 
     b.append('''<section class="section tight"><div class="container">
 <div class="sec-head row reveal"><div><div class="eyebrow">SELECTED WORK / 真实案例</div>
-<h2 class="h2">三个不同行业，<span class="blue">同一套快上线方法</span></h2>
-<p class="lead">商会组织、职业教育、研究院智库，栏目结构各不相同，但都做到了内容清楚、手机好用、后续更新方便。</p></div>
-<a class="btn btn-ghost" href="cases.html">%s 查看全部案例</a></div>
+<h2 class="h2">七个不同行业，<span class="blue">同一套快上线方法</span></h2>
+<p class="lead">商协会、教育实训、研究院智库、节能科技、投融资咨询、生命科技与育人工作室，栏目结构各不相同，但都做到了内容清楚、手机好用、后续更新方便。</p></div>
+<a class="btn btn-ghost" href="cases.html">%s 查看全部 7 个案例</a></div>
 <div class="grid g3">
 %s
-%s
-%s
 </div></div></section>''' % (icon("arrow", 15),
-                             case_card("case-shanghui", "广东省湖南攸县商会", "https://www.zyyous.com/", "商协会门户",
-                                       ["商会简介", "六大服务体系", "商会动态", "大攸商商城", "多二维码触点"],
-                                       "以「抱团取暖 · 共谋发展」为主视觉，把简介、服务体系、动态资讯与线上商城入口分层呈现。", "01"),
-                             case_card("case-cailie", "才猎天下大数据", "https://www.91cailie.com/", "教育实训",
-                                       ["四大实训营", "核心优势", "学员故事", "常见问题", "试学转化"],
-                                       "围绕课程矩阵搭建转化型首页：数据成绩、课程卡片、优势说明与咨询二维码层层递进。", "02"),
-                             case_card("case-baydea", "湾区（广东）数字经济研究院", "https://www.baydea.com/", "研究院 / 智库",
-                                       ["五大业务板块", "服务项目", "生态网络", "研究院动态", "合作洽谈"],
-                                       "把数字经济、产业学院、跨境电商、人工智能、国际教育五大板块拆成清晰栏目与独立页面。", "03")))
+        "".join(case_card(c["stem"], c["name"], c["url"], c["tag"], c["points"], c["short"], "%02d" % i)
+                for i, c in enumerate(CASES[:6], 1))))
 
     b.append(cta_section())
 
@@ -481,10 +609,10 @@ def p_index():
         sechead("FAQ / 常见问题", '下单前，<span class="pink">先把话说清楚</span>',
                 "关于价格、上线时间、后期修改，这里是最常被问到的几个问题。", center=False),
         faq([
-            ("399 元包年到底包含什么？", "包含纯静态官网整站搭建（首页 + 多个栏目独立页面）、模板化设计、移动端自适应、基础 SEO 结构、域名解析与 HTTPS 协助，以及全年的内容更新代运营服务。域名、备案、第三方接口等第三方费用不含在内，具体清单以咨询确认的方案为准。"),
+            ("399 元包年到底包含什么？", "包含纯静态官网整站搭建（首页 + 多个栏目页面）、模板化设计、移动端自适应、基础 SEO 结构、域名解析与 HTTPS 协助，以及全年的内容更新代运营服务。域名、备案、第三方接口等第三方费用不含在内，具体清单以咨询确认的方案为准。"),
             ("真的能当天上线吗？", "在资料齐备、栏目结构确认的前提下，标准展示型官网最快当天即可上线。若涉及大量资料整理或额外定制页面，时间会在方案阶段一并说明。"),
             ("上线后想改内容怎么办？", "直接在微信里把要改的文字、图片或新栏目发过来，我们改好即发布，不需要你自己进后台操作，一般改动当天完成。"),
-            ("「设计满意再付款」怎么算？", "前 10 名咨询者先看首页设计稿与栏目方案，确认满意后再付款进入制作；不满意可以继续沟通调整，也可以不做。"),
+            ("「设计满意再付款」怎么算？", "每月前 10 名顾客先看首页设计稿与栏目方案，确认满意后再付款进入制作；不满意可以继续沟通调整，也可以不做。"),
         ]),
         '<div class="reveal" style="display:flex;justify-content:center">' + qr_card() + '</div>'))
     return "".join(b)
@@ -495,7 +623,7 @@ def p_website():
     b = []
     b.append(pagehero("网站建设", '纯静态官网，把上线时间<span class="blue">从几周压到几天</span>',
                       "结构清楚、页面秒开、改稿即发布、全年有人维护。适合企业、商协会、研究院、培训机构等以展示与获客为主的官网需求。",
-                      [("纯静态架构", ""), ("最快当天可上线", "pink"), ("导航栏目独立页面", ""), ("全年代运营", "orange")],
+                      [("纯静态架构", ""), ("最快当天可上线", "pink"), ("栏目结构清晰", ""), ("全年代运营", "orange")],
                       "FAST STATIC WEBSITE"))
     b.append('''<section class="section tight"><div class="container"><div class="split">
 <div class="reveal"><div class="eyebrow">WHY STATIC / 为什么坚持纯静态</div>
@@ -538,12 +666,12 @@ def p_website():
     b.append('''<section class="section tight"><div class="container">
 %s
 %s
-</div></section>''' % (sechead("SITE MAP / 站点结构", '主导航每个栏目，<span class="blue">都有独立页面</span>',
-                               "不做只有一个长页面的「假官网」。栏目各自成页，内容能被单独打开、单独收录、单独转发。"),
+</div></section>''' % (sechead("SITE MAP / 站点结构", '栏目划分，<span class="blue">按业务来讲</span>',
+                               "企业介绍、业务服务、案例资讯与联系方式各有清楚的位置，客户关注的信息一眼能找到。"),
                        cards([
-                           ("layout", "", "首页", "一句话说清你是谁、做什么、为什么选你，配主视觉与核心业务入口。"),
+                           ("layout", "", "首页", "机构定位、核心业务与合作价值集中呈现，配主视觉与业务入口。"),
                            ("users", "cyan", "关于我们", "机构简介、发展历程、资质与团队，建立第一层信任。"),
-                           ("grid", "pink", "业务 / 服务板块", "每项业务一个说明区或独立页，把服务内容讲明白。"),
+                           ("grid", "pink", "业务 / 服务板块", "各项业务分区说明，服务范围、流程与成果完整呈现。"),
                            ("eye", "orange", "成功案例", "案例卡片、客户场景与成果展示，可链接到线上站点。"),
                            ("file", "", "新闻 / 资讯", "动态、通知、行业内容持续更新，官网保持活跃。"),
                            ("message", "cyan", "联系我们", "电话、邮箱、地址、二维码与咨询入口，转化路径短。"),
@@ -565,14 +693,14 @@ def p_website():
 
     b.append('''<section class="section tight"><div class="container">
 %s
-<div class="grid g2"><div class="mini-card glass reveal"><h4>%s 改一句话，怎么做</h4>
-<p>微信发来「把首页第三段的电话改成新号码，加一张活动海报」，我们改好后直接发布到线上，通常当天完成，不需要你进任何后台。</p>
+<div class="grid g2"><div class="mini-card glass reveal"><h4>%s 文字与图片日常更新</h4>
+<p>文字、图片、联系方式与活动内容的调整由服务团队完成并发布，通常当天生效，无需自行操作后台。</p>
 <div style="margin-top:16px">%s</div></div>
-<div class="mini-card glass reveal d1"><h4>%s 加一个栏目，怎么做</h4>
-<p>说明栏目名称与内容，我们按现有视觉规范新增独立页面并挂到主导航，保持全站风格统一，同时更新站点地图与分享信息。</p>
+<div class="mini-card glass reveal d1"><h4>%s 栏目内容扩展</h4>
+<p>新增业务方向时，栏目内容沿用统一的视觉规范与信息层级，桌面端与手机端同步呈现，站点地图与分享信息一并更新。</p>
 <div style="margin-top:16px">%s</div></div></div>
 </div></section>''' % (sechead("QUICK EDIT / 快速修改优化", '官网要跟着业务走，<span class="blue">不能一年不动</span>',
-                               "「快速修改优化」不是一句口号，而是包年服务里最常用的日常动作。"),
+                               "包年服务覆盖日常内容调整，官网可以跟着业务节奏持续更新。"),
                        icon("pen"), taglist(["换文案", "换图片", "加栏目", "发资讯", "上活动页", "改联系方式"]),
                        icon("layers"), taglist(["统一视觉规范", "导航同步更新", "移动端同步", "收录信息同步"])))
 
@@ -644,7 +772,7 @@ def p_miniprogram():
                   "智慧旅游", "同城服务", "智慧休娱", "连锁多门店"]
     b.append('''<section class="section tight"><div class="container">
 <div class="split"><div class="reveal"><div class="eyebrow">INDUSTRIES / 适配行业</div>
-<h2 class="h2">从餐饮到商城，<span class="blue">场景都能对上</span></h2>
+<h2 class="h2 nowrap">从餐饮到商城，<span class="blue">场景都能对上</span></h2>
 <p class="lead">按行业痛点选组件：餐饮重点在点餐与预约，零售重点在商品、拼团与分销，服务业重点在会员、表单与门店。以下为可覆盖的行业方案方向。</p>
 %s
 <p style="font-size:12.5px;color:var(--muted);margin-top:18px">行业方案方向依据小程序搭建平台的公开能力整理，具体功能以实际开通与配置为准。</p></div>
@@ -670,56 +798,170 @@ def p_miniprogram():
 <div class="mini-card glass reveal"><h4>%s 我们负责</h4><p style="color:var(--muted);font-size:13.5px;line-height:1.9;margin-top:10px">需求梳理 · 模板选择 · 页面装修 · 组件配置 · 商品与栏目录入 · 服务器与环境配置 · 提交发布协助 · 后续内容与活动更新。</p></div>
 <div class="mini-card glass reveal d1"><h4>%s 你只需提供</h4><p style="color:var(--muted);font-size:13.5px;line-height:1.9;margin-top:10px">营业执照与主体资料 · 小程序账号 · 商品图文与价格 · LOGO 与品牌色 · 客服与收款方式。资料清单会在方案阶段一次给到。</p></div>
 </div></div></section>''' % (sechead("DELIVERY / 交付方式", '搭建、配置、维护，<span class="blue">我们接手</span>',
-                                    "商城小程序按功能范围单独出方案报价，可与官网包年一起做。"),
+                                    "商城小程序首年 9980 元起（含设计与上线），次年续费 3980 元；可与官网包年一起做。"),
                             icon("checkcircle"), icon("file")))
+    b.append('''<section class="section tight"><div class="container">
+%s
+<div class="grid g2" style="margin-top:8px">
+<div class="card glass reveal"><span class="pill pink">%s 首年</span>
+<h3 class="h3" style="font-size:24px;margin-top:18px">9980 元起 · 含设计与上线</h3>
+<p>按功能范围与页面数量确定最终报价。首年费用包含商城界面设计、组件配置、商品与栏目录入、提交上线，先把能卖货的版本跑起来。</p>
+<div style="margin-top:16px">%s</div></div>
+<div class="card glass reveal d1"><span class="pill">%s 次年起</span>
+<h3 class="h3" style="font-size:24px;margin-top:18px">3980 元 / 年 · 续费维护</h3>
+<p>后续每年续费 3980 元，覆盖技术维护、服务器与环境配置、问题排查与日常更新支持，商城不用自己养技术。</p>
+<div style="margin-top:16px">%s</div></div>
+</div>
+<p style="font-size:12.5px;color:var(--muted);margin-top:18px;text-align:center">具体功能清单与报价以咨询确认的方案为准；第三方费用（微信认证、支付接口、短信等）另计。</p>
+</div></section>''' % (sechead("PRICING / 商城小程序定价", '首年<span class="pink">9980 元起</span>，次年续费 3980 元',
+                               "设计、上线、维护分开写清楚，方便按预算做决定。"),
+                       icon("cart", 13), checklist([
+                           "商城界面设计与首页装修", "功能组件配置与商品录入",
+                           "服务器与环境配置、提交上线协助", "按功能范围确定最终报价",
+                       ]), icon("refresh", 13), checklist([
+                           "技术维护与问题排查", "服务器与环境持续支持",
+                           "日常内容与商品更新支持", "按年续费，费用提前说明",
+                       ])))
+
+    mall_items = [
+        ("mall-01.jpg", "商城首页", "首页装修 · 搜索 · 优惠券 · 分类入口"),
+        ("mall-02.jpg", "商品分类", "左侧分类导航 + 右侧商品列表"),
+        ("mall-03.jpg", "商品详情", "详情图文 · 价格 · 拼团 · 下单"),
+        ("mall-04.jpg", "商品列表", "多规格商品与分类筛选"),
+        ("mall-05.jpg", "服务商城", "服务类目 · 课程 · 推荐位"),
+        ("mall-06.jpg", "分类页面", "服务型商城的分类与报价展示"),
+    ]
+    stack = "".join('<a class="ms-item" style="--i:%d" href="assets/mall/%s" target="_blank" rel="noopener"><img src="assets/mall/%s" alt="%s 界面样板" loading="lazy"></a>' % (i, f, f, t)
+                    for i, (f, t, _) in enumerate(mall_items))
+    grid = "".join('<a class="mall-cell" href="assets/mall/%s" target="_blank" rel="noopener"><img src="assets/mall/%s" alt="%s 界面样板" loading="lazy"><h4>%s</h4><p>%s</p></a>' % (f, f, t, t, d)
+                   for f, t, d in mall_items)
+    b.append('''<section class="section tight"><div class="container">
+%s
+<div class="mall-stack reveal">%s</div>
+<div class="mall-grid" style="margin-top:26px">%s</div>
+<p style="font-size:12.5px;color:var(--muted);margin-top:18px;text-align:center">以上为常见小程序商城界面版式，涵盖商品、订单、营销与会员等经营场景。</p>
+</div></section>''' % (sechead("SHOWCASE / 商城界面样板", '商城长什么样，<span class="grad">先看这些版式</span>',
+                               "首页、分类、列表、详情、服务型商城——不同行业的页面结构，都可以用组件搭出来。"), stack, grid))
+
     b.append(cta_section('官网 + 小程序，<span style="color:#ffe27a">一次说清需求</span>',
-                         "官网 399 元包年；商城小程序按功能范围另出方案。微信扫码聊清楚场景，我们给出可落地的组合建议。"))
+                         "官网 399 元包年；商城小程序首年 9980 元起（含设计上线），次年续费 3980 元。微信扫码聊清楚场景，我们给出可落地的组合建议。"))
+    return "".join(b)
+
+
+def case_gallery(c, show_head=True):
+    """左侧两张 PC 上下叠放，右侧两张手机并列"""
+    stem = c["stem"]
+    pc = [(stem + ".png", "PC 首页"), (stem + "-pc2.jpg", "PC 内页")]
+    mb = [(stem + "-m1.jpg", "手机首页"), (stem + "-m2.jpg", "手机内页")]
+
+    def shot(f, label, cls):
+        return ('<a class="shot %s" href="assets/cases/%s" target="_blank" rel="noopener">'
+                '<img src="assets/cases/%s" alt="%s %s" loading="lazy"><span>%s</span></a>'
+                % (cls, f, f, c["name"], label, label))
+
+    head = ('<div class="gallery-head"><span class="pill">%s</span><h3 class="h3">%s</h3></div>'
+            % (c["gtag"], c["name"])) if show_head else ""
+    return '''<div class="gallery-item glass reveal">%s
+<div class="gallery-grid">
+<div class="gallery-side gallery-pc">%s</div>
+<div class="gallery-side gallery-mobile">%s</div>
+</div></div>''' % (head,
+        "".join(shot(f, l, "wide") for f, l in pc),
+        "".join(shot(f, l, "mobile") for f, l in mb))
+
+
+def p_case_detail(c):
+    d = CASE_DETAILS[c["stem"]]
+    b = []
+    b.append(pagehero("设计讲解", c["name"] + ' <span class="blue">设计讲解</span>',
+                      d["lead"],
+                      [(c["gtag"], ""), ("PC / 手机实拍", "pink"), ("构思 · 框架 · 风格 · 配色 · SEO", "")],
+                      "CASE STUDY"))
+    b.append('''<div class="container" style="text-align:center;margin-top:-16px">
+<a class="btn btn-ghost" href="%s" target="_blank" rel="noopener">%s 访问 %s 官网</a></div>'''
+              % (c["url"], icon("arrow", 15), c["name"]))
+
+    b.append('''<section class="section tight"><div class="container">
+%s
+%s
+</div></section>''' % (sechead("SCREENS / 站点实拍", 'PC 与手机，<span class="grad">一起看</span>',
+                               "左侧为 PC 端首页与内页，右侧为手机端首页与内页，点击可查看原图。"),
+                       case_gallery(c, show_head=False)))
+
+    items = [
+        ("构思与定位", "rocket", "", d["idea"]),
+        ("框架结构", "layout", "cyan", d["frame"]),
+        ("设计风格", "pen", "pink", d["style"]),
+        ("色彩搭配", "spark", "orange", d["color"]),
+        ("SEO 与收录", "search", "", d["seo"]),
+        ("整体剖析", "eye", "cyan", d["review"]),
+    ]
+    cells = "".join('''<article class="card glass reveal d%d"><div class="ico %s">%s</div>
+<h3 class="h3">%s</h3><p>%s</p></article>'''
+                    % (i % 4, color, icon(ic), title, text)
+                    for i, (title, ic, color, text) in enumerate(items))
+    b.append('''<section class="section tight"><div class="container">
+%s
+<div class="grid g2">%s</div>
+</div></section>''' % (sechead("ANALYSIS / 设计剖析", '把一个网站，<span class="grad">拆开来看</span>',
+                               "从构思到框架、风格、配色与 SEO，逐项拆解这个站点为什么这样做。"), cells))
+
+    b.append('''<section class="section tight"><div class="container">
+<div class="mini-card glass reveal" style="text-align:center">
+<h4 style="margin-bottom:12px">%s 站点关键点</h4>
+%s
+<div style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+<a class="btn btn-ghost" href="cases.html">返回全部案例</a>
+<a class="btn btn-primary" href="%s" target="_blank" rel="noopener">访问原站</a>
+</div></div></div></section>''' % (icon("tag", 18), taglist(c["points"]), c["url"]))
+    b.append(cta_section())
     return "".join(b)
 
 
 # ---------------------------------------------------------------- 成功案例
 def p_cases():
     b = []
-    b.append(pagehero("成功案例", '三种行业，<span class="blue">同一套上线方法</span>',
-                      "以下为可公开访问的线上站点案例。每个案例都围绕「内容讲清楚、栏目独立成页、手机好用、后续好更新」来组织。",
-                      [("商协会门户", ""), ("教育实训", "pink"), ("研究院智库", ""), ("可点击访问", "orange")],
+    b.append(pagehero("成功案例", '七类机构，<span class="blue">同一套上线方法</span>',
+                      "以下 7 个均为可公开访问的线上站点案例，覆盖商协会、教育实训、智库、节能科技、投融资咨询、生命科技与育人平台，栏目划分清楚，手机端阅读顺畅，内容持续更新，站点名称可直达线上访问。",
+                      [("7 个线上案例", ""), ("PC / 手机实拍", "pink"), ("可点击访问", "orange")],
                       "SELECTED WORK"))
-    b.append('''<section class="section tight"><div class="container"><div class="grid g3">
-%s
-%s
+    b.append('''<section class="section tight"><div class="container">
+<div class="case-index">%s</div>
+<div class="grid g3">
 %s
 </div></div></section>''' % (
-        case_card("case-shanghui", "广东省湖南攸县商会", "https://www.zyyous.com/", "商协会门户",
-                  ["商会简介", "六大服务体系", "商会动态", "大攸商商城", "多二维码触点"],
-                  "成立于 2013 年的异地商会门户。首页用「抱团取暖 · 共谋发展」立住主旨，向下依次是数据成绩、商会简介、六大服务体系、动态资讯、官方线上商城与多触点二维码。", "01"),
-        case_card("case-cailie", "才猎天下大数据", "https://www.91cailie.com/", "教育实训 / 转化型官网",
-                  ["四大实训营", "核心优势", "学员故事", "常见问题", "试学预约"],
-                  "2008 年创立于深圳的 AI 人才实训基地。站点以四大实训营卡片为主线，配合就业数据、核心优势、学员故事与 FAQ，最终落到试学预约与咨询二维码。", "02"),
-        case_card("case-baydea", "湾区（广东）数字经济研究院", "https://www.baydea.com/", "研究院 / 智库",
-                  ["五大业务板块", "服务项目", "生态网络", "研究院动态", "合作洽谈"],
-                  "面向政校企的数字经济研究院。把数字经济、产业学院、跨境电商、人工智能、国际教育拆成五大板块与独立页面，服务项目、生态网络、动态与合作入口层层展开。", "03")))
+        "".join('<a class="pill" href="%s" target="_blank" rel="noopener">%s &nearr;</a>' % (c["url"], c["name"])
+                for c in CASES),
+        "".join(case_card(c["stem"], c["name"], c["url"], c["tag"], c["points"], c["desc"], "%02d" % i)
+                for i, c in enumerate(CASES, 1))))
 
     b.append('''<section class="section tight"><div class="container">
 %s
 <div class="grid g3">
-<div class="card glass reveal"><div class="ico">%s</div><h3 class="h3">先定栏目，再做页面</h3><p>商会的六大服务体系、研究院的五大板块、培训机构的四大课程，都先拆成清晰的信息骨架，再落到视觉设计。</p></div>
-<div class="card glass reveal d1"><div class="ico pink">%s</div><h3 class="h3">每个栏目独立成页</h3><p>主导航不是锚点跳转，而是各自有独立页面与独立标题描述，便于收录、便于转发、便于后续单独改版。</p></div>
+<div class="card glass reveal"><div class="ico">%s</div><h3 class="h3">先定栏目，再做页面</h3><p>商会的六大服务体系、研究院的五大板块、节能企业的一体服务链、咨询公司的九项业务，都先拆成清晰的信息骨架，再落到视觉设计。</p></div>
+<div class="card glass reveal d1"><div class="ico pink">%s</div><h3 class="h3">栏目层次分明</h3><p>服务内容按主题分层展开，标题与描述各有侧重，机构业务、动态资讯与合作入口都能被快速找到。</p></div>
 <div class="card glass reveal d2"><div class="ico cyan">%s</div><h3 class="h3">把转化入口做短</h3><p>咨询二维码、联系电话、预约试学、合作洽谈、线上商城入口都放在用户做决定的位置，而不是埋在页脚。</p></div>
-</div></div></section>''' % (sechead("METHOD / 案例里的共同点", '不是三套设计，<span class="grad">是三个行业的内容结构</span>',
-                                    "行业不同，方法一致：结构先行、页面独立、更新方便。"),
+</div></div></section>''' % (sechead("METHOD / 案例里的共同点", '不是七套设计，<span class="grad">是同一套内容结构</span>',
+                                    "行业不同，方法一致：信息分层清楚、重点业务突出、内容持续更新。"),
                             icon("grid"), icon("layers"), icon("qr")))
 
     b.append('''<section class="section tight"><div class="container">
 %s
 <div class="mini-card glass reveal"><h4 style="margin-bottom:6px">%s 小程序可覆盖的经营场景</h4>
 <p style="color:var(--muted);font-size:13.5px;line-height:1.9">餐饮点餐、零售商城、家政同城、教育培训、美业预约、婚纱摄影、旅游攻略、健身休闲、连锁多门店、社区团购等，均可按组件组合出对应的商城或预约小程序。</p>
-%s
-<p style="font-size:12.5px;color:var(--muted);margin-top:16px">以上为行业方案方向（依据小程序搭建平台公开能力整理），并非本站自有客户名单。</p></div>
+%s</div>
 </div></section>''' % (sechead("SCENES / 场景参考", '需要交易时，<span class="pink">官网可以接上小程序</span>',
                                "展示型官网与商城小程序的常见组合方向。"),
                        icon("store", 18),
                        taglist(["商品多规格", "拼团 / 秒杀", "优惠券 / 积分", "分销裂变", "会员卡", "多门店",
                                 "店内点餐", "预约报名", "万能表单", "手机客服"])))
+    gal = "".join(case_gallery(c) for c in CASES)
+    b.append('''<section class="section tight"><div class="container">
+%s
+%s
+</div></section>''' % (sechead("SCREENS / 多端实拍", 'PC 与手机，<span class="grad">都经得起看</span>',
+                               "每个案例都附 PC 端首页/内页与手机端首页/内页实拍，点击可查看原图。"), gal))
+
     b.append(cta_section('你的官网，<span style="color:#ffe27a">也可以这样清楚</span>',
                          "扫码发来行业、参考栏目与资料，我们按同样的结构方法出首页设计稿，满意再付款。"))
     return "".join(b)
@@ -795,18 +1037,18 @@ def p_service():
 def p_pricing():
     b = []
     b.append(pagehero("价格套餐", '<span class="pink">399 元包年</span>，官网和全年维护一起算',
-                      "价格简单，服务不打折。标准价 998 元 / 年；399 元仅限前 10 名且资料齐全的咨询者，先看设计稿，满意再付款。",
-                      [("399 元 / 年", ""), ("标准价 998 / 年", ""), ("设计满意再付款", "pink"), ("前 10 名且资料齐全", "orange")],
+                      "价格简单，服务不打折。标准价 998 元 / 年；399 元仅限每月前 10 名顾客且资料齐全，先看设计稿，满意再付款。",
+                      [("399 元 / 年", ""), ("标准价 998 / 年", ""), ("设计满意再付款", "pink"), ("每月前 10 名顾客且资料齐全", "orange")],
                       "PRICING"))
 
     b.append('''<section class="section tight"><div class="container">
-<div class="grid g3">
+<div class="grid g3 plan-grid">
 <article class="card glass reveal" style="padding:32px 26px;border:1.5px solid rgba(26,107,255,.32);background:linear-gradient(165deg,rgba(255,255,255,.94),rgba(230,241,255,.72))">
 <span class="pill">%s 主推套餐</span>
 <h3 class="h3" style="font-size:23px;margin-top:18px">极站官网包年 · 限时价</h3>
 <div class="price-big" style="color:var(--blue-deep);margin-top:6px"><span class="cur">¥</span><span class="num" style="background:linear-gradient(100deg,#1668ff,#e2157f);-webkit-background-clip:text;background-clip:text;color:transparent">399</span><span class="unit" style="color:var(--muted)">/ 年</span></div>
 <p class="price-std">标准价 <s>¥998 / 年</s></p>
-<span class="pill orange" style="margin-top:10px">仅限前 10 名且资料齐全</span>
+<span class="pill orange" style="margin-top:10px">仅限每月前 10 名顾客且资料齐全</span>
 <p style="color:var(--muted);font-size:13px;margin-top:14px">官网整站搭建 + 全年代运营维护更新</p>
 <div style="margin-top:20px">%s</div>
 <div style="margin-top:24px"><a class="btn btn-primary btn-lg" href="contact.html#consult">%s 微信扫码咨询</a></div>
@@ -822,36 +1064,38 @@ def p_pricing():
 <div style="margin-top:24px"><a class="btn btn-ghost btn-lg" href="contact.html#consult">咨询标准套餐</a></div>
 </article>
 <article class="card glass reveal d2" style="padding:32px 26px">
-<span class="pill">%s 按需报价</span>
+<span class="pill">%s 商城定价</span>
 <h3 class="h3" style="font-size:23px;margin-top:18px">微信商城小程序</h3>
-<p style="color:var(--muted);font-size:13.5px;line-height:1.9;margin-top:14px">按功能范围与页面数量出方案：商品与订单、营销插件、会员门店、预约点餐、分销拼团等组件按需组合。</p>
+<div class="price-big" style="color:var(--ink-2);margin-top:6px"><span class="cur">¥</span><span class="num" style="font-size:56px;background:linear-gradient(100deg,#e2157f,#7a4bff);-webkit-background-clip:text;background-clip:text;color:transparent">9980</span><span class="unit" style="color:var(--muted)">起 / 首年</span></div>
+<p class="price-std">首年含设计与上线　·　次年续费 <b>¥3980 / 年</b></p>
+<p style="color:var(--muted);font-size:13px;margin-top:14px">按功能范围与页面数量出方案：商品订单、营销插件、会员门店、预约点餐、分销拼团等组件按需组合。</p>
 <div style="margin-top:18px">%s</div>
 <div style="margin-top:24px"><a class="btn btn-ghost btn-lg" href="miniprogram.html">%s 查看小程序能力</a></div>
 </article>
 </div></div></section>''' % (icon("gift", 13), checklist([
-        "纯静态官网整站（首页 + 多个栏目独立页面）", "模板化视觉设计与移动端自适应",
+        "纯静态官网整站（首页 + 多个栏目页面）", "模板化视觉设计与移动端自适应",
         "文字、图片、LOGO 等资料整理录入", "域名解析、HTTPS 与 CDN 静态托管协助",
         "基础 SEO 结构：标题 / 描述 / 站点地图", "全年内容更新代运营与访问巡检",
         "微信分享物料、官网二维码与整站备份",
     ]), icon("qr", 16), icon("tag", 13), checklist([
         "官网整站与全年代运营，交付内容同限时价", "资料不齐可先搭框架、后补内容",
-        "不限前 10 名，随时可咨询开通", "域名解析、HTTPS 与基础 SEO 协助",
+        "不限名额，随时可咨询开通", "域名解析、HTTPS 与基础 SEO 协助",
         "可与商城小程序组合成整体方案",
     ]), icon("cart", 13), checklist([
         "可视化拖拽装修，界面自由 DIY", "行业模板 + 功能组件，快速搭起可用版本",
         "服务器配置、问题排查由技术侧承接", "可与官网包年一起做，统一代运营",
-        "咨询后出功能清单与明确报价",
+        "次年续费 3980 元 / 年",
     ]), icon("arrow", 15)))
 
     b.append('''<section class="section tight"><div class="container">
 %s
 <div class="grid g3">
 <div class="card glass reveal"><span class="num">01</span><div class="ico">%s</div><h3 class="h3">先沟通，不先收钱</h3><p>微信说清行业、栏目、参考站与上线时间，我们给方案和报价。</p></div>
-<div class="card glass reveal d1"><span class="num">02</span><div class="ico pink">%s</div><h3 class="h3">先看设计稿</h3><p>出首页视觉稿与栏目结构，前 10 名咨询者确认满意后再付款。</p></div>
+<div class="card glass reveal d1"><span class="num">02</span><div class="ico pink">%s</div><h3 class="h3">先看设计稿</h3><p>出首页视觉稿与栏目结构，每月前 10 名顾客确认满意后再付款。</p></div>
 <div class="card glass reveal d2"><span class="num">03</span><div class="ico cyan">%s</div><h3 class="h3">满意再做全站</h3><p>进入资料整理、页面制作与上线流程，后续维护按包年服务执行。</p></div>
 </div>
 <div class="mini-card glass reveal" style="margin-top:22px;text-align:center">
-<p style="font-size:14px;color:var(--ink-2)"><b>设计满意再付款 · 限前 10 名咨询者。</b> 名额以微信咨询先后为准，设计稿阶段可继续沟通调整；不涉及任何预付款或捆绑消费。</p>
+<p style="font-size:14px;color:var(--ink-2)"><b>设计满意再付款 · 每月限前 10 名顾客。</b> 名额以微信咨询先后为准，设计稿阶段可继续沟通调整；不涉及任何预付款或捆绑消费。</p>
 </div>
 </div></section>''' % (sechead("PROMOTION / 限时福利规则", '把风险放在<span class="blue">我们这一边</span>',
                                "先看稿、再付款，是为了让第一次合作不必靠猜。"),
@@ -863,7 +1107,7 @@ def p_pricing():
 </div></section>''' % (sechead("SCOPE / 费用边界", '包含什么、不包含什么，<span class="pink">写清楚</span>',
                                "避免合作过程中出现「这个要另外加钱」的尴尬。"),
                        table(["项目", "399 元包年", "说明"], [
-                           ["官网页面制作", '<span class="yes">包含</span>', "首页及约定的栏目独立页面，按确认的栏目结构交付"],
+                           ["官网页面制作", '<span class="yes">包含</span>', "首页及约定的栏目内容，按确认的信息结构交付"],
                            ["全年内容更新", '<span class="yes">包含</span>', "文字、图片、栏目、资讯与活动页的日常更新"],
                            ["移动端与基础 SEO", '<span class="yes">包含</span>', "响应式适配、标题描述、站点地图与分享信息"],
                            ["域名 / 备案", '<span class="no">第三方费用另计</span>', "可协助操作，费用由第三方收取"],
@@ -877,10 +1121,10 @@ def p_pricing():
 %s
 </div></section>''' % (sechead("FAQ / 价格相关", '关于 399 包年，<span class="blue">常被问到</span>'),
                        faq([
-                           ("399 元和 998 元有什么区别？", "服务内容一致，都是官网整站 + 全年代运营维护更新。399 元是限时价，仅限前 10 名且资料齐全的咨询者；标准价 998 元 / 年不限名额，资料可以分批补齐，先搭框架、后补内容。"),
+                           ("399 元和 998 元有什么区别？", "服务内容一致，都是官网整站 + 全年代运营维护更新。399 元是限时价，仅限每月前 10 名顾客且资料齐全；标准价 998 元 / 年不限名额，资料可以分批补齐，先搭框架、后补内容。"),
                            ("399 元是首年价还是每年都一样？", "按年计费，续费价格与当年服务范围会在方案里一次说清，不做低价引流后临时加价。"),
                            ("一年里能改多少次？", "日常内容更新不限按次计费，按实际需求随时提；涉及大规模改版或新增大量页面的情况，会在方案阶段说明处理方式。"),
-                           ("设计稿不满意怎么办？", "前 10 名咨询者先看稿再付款，设计稿阶段可以继续沟通调整，也可以选择不做，不产生费用。"),
+                           ("设计稿不满意怎么办？", "每月前 10 名顾客先看稿再付款，设计稿阶段可以继续沟通调整，也可以选择不做，不产生费用。"),
                            ("可以先只做官网，之后再加小程序吗？", "可以。官网先上线，后续需要交易、预约、会员时再按功能范围出小程序方案，两边内容可统一维护。"),
                            ("需要提供什么资料？", "企业简介、业务与栏目文字、图片素材、LOGO、联系方式与参考站点；清单会在沟通后一次给到，整理录入由我们完成。"),
                        ])))
@@ -892,7 +1136,7 @@ def p_pricing():
 def p_contact():
     b = []
     b.append(pagehero("联系我们", '先聊 10 分钟，<span class="blue">把官网的事定下来</span>',
-                      "微信扫码说明行业、栏目与上线时间，我们出方案与首页设计稿；前 10 名咨询者设计满意再付款。",
+                      "微信扫码说明行业、栏目与上线时间，我们出方案与首页设计稿；每月前 10 名顾客设计满意再付款。",
                       [("微信扫码咨询", ""), ("先看设计稿", "pink"), ("最快当天可上线", ""), ("工作日响应", "orange")],
                       "CONTACT"))
 
@@ -933,7 +1177,7 @@ def p_contact():
                             icon("checkcircle"), icon("checkcircle"), icon("checkcircle"), icon("checkcircle")))
 
     b.append('''<section class="section tight"><div class="container">%s</div></section>''' % flow([
-        ("扫码加微信", "说明需求，确认是否在前 10 名名额内。", "10 分钟"),
+        ("扫码加微信", "说明需求，确认是否在每月前 10 名名额内。", "10 分钟"),
         ("出方案与设计稿", "栏目结构 + 首页视觉，满意再付款。", "先看稿"),
         ("资料一次收齐", "按清单提供文字图片，我们来整理。", "同步整理"),
         ("官网制作上线", "静态页面、移动端、解析与 HTTPS。", "当天"),
@@ -952,18 +1196,20 @@ def p_contact():
 
 def p_sitemap():
     b = []
-    b.append(pagehero("网站地图", '全站页面，<span class="blue">一页看全</span>',
-                      "这里列出极站 GOSITE 的全部栏目页面，方便快速查找，也方便搜索引擎收录。",
-                      [("7 个主栏目", ""), ("独立页面", "pink"), ("XML 站点地图", "")], "SITE MAP"))
+    b.append(pagehero("网站地图", '全站内容，<span class="blue">一页看全</span>',
+                      "极站 GOSITE 的栏目、服务、案例设计讲解与建站观察文章集中在这里，共 %d 个页面，方便快速查找。" % (16 + len(ARTICLES)),
+                      [("9 个栏目页", ""), ("7 个设计讲解", "pink"), ("%d 篇建站观察" % len(ARTICLES), "orange")],
+                      "SITE MAP"))
     entries = [
-        ("首页", "index.html", "品牌主张、两大主营业务、服务亮点、真实案例与限时套餐", "layout"),
-        ("网站建设", "website.html", "纯静态官网、对比表、站点结构、交付标准与上线流程", "code"),
-        ("商城小程序", "miniprogram.html", "能力矩阵、平台优势、行业场景与官网联动", "cart"),
-        ("成功案例", "cases.html", "商会 / 教育实训 / 研究院三个线上站点案例", "eye"),
-        ("服务亮点", "service.html", "八条服务标准、代运营清单与成本对比", "spark"),
-        ("价格套餐", "pricing.html", "399 限时价、998 标准价、商城小程序按需报价", "tag"),
-        ("联系我们", "contact.html", "品牌介绍、沟通清单、上线流程与微信扫码咨询", "message"),
-        ("网站地图", "sitemap.html", "本页：全站页面入口与搜索引擎文件", "grid"),
+        ("首页", "index.html", "品牌定位、主营业务与案例", "layout"),
+        ("网站建设", "website.html", "纯静态官网、方式对比与交付标准", "code"),
+        ("商城小程序", "miniprogram.html", "能力矩阵、行业场景与官网联动", "cart"),
+        ("成功案例", "cases.html", "7 个线上站点与 PC / 手机实拍", "eye"),
+        ("服务亮点", "service.html", "八条服务标准与代运营清单", "spark"),
+        ("价格套餐", "pricing.html", "399 限时价与 998 标准价", "tag"),
+        ("联系我们", "contact.html", "品牌介绍、上线流程与扫码咨询", "message"),
+        ("网站地图", "sitemap.html", "全站栏目与设计讲解索引", "grid"),
+        ("建站观察", "insights.html", "SEO、GEO 与官网成本文章", "pen"),
     ]
     cells = "".join('''<a class="card glass reveal d%d" href="%s" style="display:block">
 <div class="ico">%s</div><h3 class="h3">%s</h3><p>%s</p></a>''' % (i % 4, url, icon(ic), title, desc)
@@ -971,50 +1217,215 @@ def p_sitemap():
     b.append('''<section class="section tight"><div class="container">
 %s
 <div class="grid g4">%s</div>
-<div class="mini-card glass reveal" style="margin-top:24px;text-align:center">
+</div></section>''' % (sechead("SITE MAP / 栏目页面", '九个栏目，<span class="grad">各有主题</span>',
+                              "企业官网建设、商城小程序、案例、服务与建站观察文章按主题分布。"), cells))
+
+    detail_cards = "".join(
+        '''<a class="card glass reveal d%d" href="%s.html" style="display:block">
+<div class="ico">%s</div><h3 class="h3">%s</h3><p>%s · 设计讲解</p></a>'''
+        % (i % 4, c["stem"], icon("eye"), c["name"], c["gtag"])
+        for i, c in enumerate(CASES))
+    detail_cards += ('''<a class="card glass reveal" href="cases.html" style="display:block">
+<div class="ico">%s</div><h3 class="h3">全部案例</h3><p>7 个站点完整实拍</p></a>''' % icon("grid"))
+    b.append('''<section class="section tight"><div class="container">
+%s
+<div class="grid g4">%s</div>
+</div></section>''' % (sechead("CASE STUDIES / 设计讲解", '七个站点，<span class="blue">逐站剖析</span>',
+                              "构思与定位、框架结构、设计风格、色彩搭配、SEO 与整体剖析，均附 PC 端与手机端实拍。"),
+                         detail_cards))
+
+    post_cards = "".join(
+        '''<a class="card glass reveal d%d" href="%s.html" style="display:block">
+<div class="ico">%s</div><h3 class="h3">%s</h3><p>%s · 建站观察</p></a>'''
+        % (i % 4, a["stem"], icon("pen"), a["title"], a["tag"])
+        for i, a in enumerate(ARTICLES))
+    post_cards += ('''<a class="card glass reveal" href="insights.html" style="display:block">
+<div class="ico">%s</div><h3 class="h3">全部文章</h3><p>%d 篇 SEO 与 GEO 观察</p></a>''' % (icon("grid"), len(ARTICLES)))
+    b.append('''<section class="section tight"><div class="container">
+%s
+<div class="grid g4">%s</div>
+</div></section>''' % (sechead("INSIGHTS / 建站观察", '%d 篇文章，<span class="blue">有数据有分析</span>' % len(ARTICLES),
+                             "AI 搜索、官网结构、年度预算与可信度设计，围绕中小企业建站关切展开。"), post_cards))
+
+    b.append('''<section class="section tight"><div class="container">
+<div class="mini-card glass reveal" style="text-align:center">
 <h4>给搜索引擎的文件</h4>
 <p style="color:var(--muted);font-size:13.5px;margin-top:8px"><a href="sitemap.xml" style="color:var(--blue);font-weight:800">sitemap.xml</a>　·　<a href="robots.txt" style="color:var(--blue);font-weight:800">robots.txt</a></p>
-</div></div></section>''' % (sechead("SITE MAP / 全部页面", '每个栏目，<span class="grad">都有独立页面</span>',
-                              "点击任意卡片进入对应栏目；也可以直接访问 XML 站点地图与 robots 文件。"), cells))
+</div></div></section>''')
     b.append(cta_section())
     return "".join(b)
 
 
+def p_insights():
+    b = []
+    b.append(pagehero("建站观察", '建站这件事，<span class="blue">用数据说清楚</span>',
+                      "围绕中小企业建站的真实关切，结合公开数据与趋势，梳理可落地的判断方法。",
+                      [("%d 篇文章" % len(ARTICLES), ""), ("SEO / GEO", "pink"), ("案例与趋势", "orange")],
+                      "INSIGHTS"))
+    cells = "".join('''<a class="card glass reveal d%d" href="%s.html" style="display:block">
+<div class="ico">%s</div><h3 class="h3">%s</h3><p>%s</p>
+<div class="case-foot"><span class="no">%s</span><span class="no">%s</span></div></a>'''
+                    % (i % 3, a["stem"], icon("pen"), a["title"], a["tag"], a["date"], a["tag"])
+                    for i, a in enumerate(ARTICLES))
+    b.append('''<section class="section tight"><div class="container">
+%s
+<div class="grid g3">%s</div>
+</div></section>''' % (sechead("ARTICLES / 全部文章", '按主题，<span class="grad">逐篇阅读</span>',
+                              "每篇配一张数据表与真实案例配图，手机端阅读友好。"), cells))
+    b.append(cta_section())
+    return "".join(b)
+
+
+def p_article(a):
+    b = []
+    b.append(pagehero("建站观察", a["title"], a["lead"],
+                      [(a["tag"], ""), (a["date"], "pink"), ("数据 + 分析", "orange")],
+                      "INSIGHTS"))
+    # 数据表
+    th, td, rows = a["table"]
+    headcells = "".join("<th>%s</th>" % x for x in (th, td))
+    trs = "".join("<tr><td>%s</td><td>%s</td></tr>" % (x, y) for x, y in rows)
+    b.append('''<section class="section tight"><div class="container">
+<div class="article-body reveal">
+<p>%s</p>
+<table class="data-table"><thead><tr>%s</tr></thead><tbody>%s</tbody></table>
+</div></div></section>''' % (a["lead"], headcells, trs))
+    # 正文分节，配图穿插
+    imgs = list(a["imgs"])
+    for i, (h2, para) in enumerate(a["sections"]):
+        fig = ""
+        if imgs and i in (0, len(a["sections"]) - 1):
+            src, alt = imgs.pop(0)
+            fig = ('<figure class="article-figure"><img src="%s" alt="%s" loading="eager">'
+                   '<figcaption>%s</figcaption></figure>' % (src, alt, alt))
+        b.append('''<section class="section tight"><div class="container">
+<div class="article-body reveal">
+<h3>%s</h3><p>%s</p>%s
+</div></div></section>''' % (h2, para, fig))
+    # 结语
+    b.append('''<section class="section tight"><div class="container">
+<div class="article-body article-end reveal"><p>%s</p></div>
+</div></section>''' % a["ending"])
+    # 相关阅读
+    others = [x for x in ARTICLES if x["stem"] != a["stem"]]
+    recs = "".join('''<a class="card glass reveal d%d" href="%s.html" style="display:block">
+<div class="ico">%s</div><h3 class="h3">%s</h3><p>%s</p></a>'''
+                   % (i % 2, x["stem"], icon("pen"), x["title"], x["tag"])
+                   for i, x in enumerate(others))
+    b.append('''<section class="section tight"><div class="container">
+%s<div class="grid g2">%s</div>
+</div></section>''' % (sechead("MORE / 相关阅读", '继续了解，<span class="blue">建站与优化</span>'), recs))
+    b.append(cta_section())
+    return "".join(b)
+
+
+def head_404():
+    """404 专用页头：noindex,follow，不写 canonical / OG / JSON-LD，不做自动跳转。"""
+    return '''<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>页面未找到 | 极站 GOSITE</title>
+<meta name="description" content="访问的页面不存在，可返回首页或通过网站地图继续浏览极站 GOSITE 的栏目与案例。">
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/main.js" defer></script>
+</head>
+<body data-page="404">
+'''
+
+
+def p_404():
+    entries = [
+        ("返回首页", "index.html"), ("网站地图", "sitemap.html"),
+        ("网站建设", "website.html"), ("商城小程序", "miniprogram.html"),
+        ("成功案例", "cases.html"), ("服务亮点", "service.html"),
+        ("价格套餐", "pricing.html"), ("联系我们", "contact.html"),
+    ]
+    links = "".join('<a class="btn btn-ghost" href="%s" style="margin:5px">%s</a>' % (u, t)
+                    for t, u in entries)
+    body = '''<section class="section"><div class="container">
+<div class="mini-card glass reveal" style="text-align:center;padding:64px 30px">
+<div class="eyebrow">404 / PAGE NOT FOUND</div>
+<div style="font-size:96px;font-weight:900;line-height:1.1;background:linear-gradient(100deg,#1a6bff,#e2157f);-webkit-background-clip:text;background-clip:text;color:transparent;margin:10px 0 6px">404</div>
+<h1 class="h2">这个页面没有找到</h1>
+<p class="lead" style="margin:14px auto 0;max-width:620px">链接可能已调整或地址输入有误。可以从下面的入口继续浏览，也可以在网站地图里查看全部栏目与案例。</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px">%s</div>
+</div></div></section>''' % links
+    return (head_404() + topbar() + navbar() + "<main>\n" + body +
+            "\n</main>\n" + footer() + "</body>\n</html>\n")
+
+
 # ---------------------------------------------------------------- 输出
 PAGES = [
-    ("index.html", "AI时代企业官网快上线｜纯静态网站·代运营维护·399元包年",
-     "极站 GOSITE：纯静态企业官网 最快当天上线，改稿当天发布，全年代运营维护更新；同步提供微信商城小程序搭建。399 元包年，设计满意再付款限前 10 名咨询者。",
-     "企业官网建设,纯静态网站,快速上线,网站代运营,网站维护更新,商城小程序,399元包年", "index", p_index),
-    ("website.html", "纯静态企业网站建设｜最快当天上线·快速修改优化",
-     "纯静态企业官网建设服务：结构清楚、页面秒开、改稿当天发布，主导航每个栏目独立成页，全年代运营维护更新。",
-     "纯静态官网,企业网站建设,快速上线,网站快速修改,响应式官网,基础SEO", "website", p_website),
+    ("index.html", "企业官网快速上线｜纯静态建站·全年代运营·399元包年",
+     "极站 GOSITE 提供纯静态企业官网建设与全年代运营维护：栏目清楚、页面秒开、改稿当天发布，资料齐备最快当天上线；同步提供微信商城小程序搭建。399 元/年包年，标准价 998 元/年，每月前 10 名顾客可先看设计稿满意再付款。",
+     "企业官网建设,纯静态网站,官网快速上线,当天上线,网站代运营,网站维护更新,微信商城小程序,399元包年,建站套餐", "index", p_index),
+    ("website.html", "纯静态企业网站建设｜最快当天上线·改稿当天发布",
+     "纯静态企业官网建设服务：栏目结构清楚、页面秒开、改稿当天发布，PC 与手机端一致呈现，含标题描述、站点地图、图片替代文本等基础 SEO 配置，并提供全年代运营维护更新。适合企业、商协会、研究院与培训机构的展示型官网。",
+     "纯静态官网,企业网站建设,官网快速上线,响应式官网,网站改版,基础SEO,网站代运营,网站维护更新", "website", p_website),
     ("miniprogram.html", "微信商城小程序搭建｜商品·营销·会员·门店",
-     "微信商城小程序可视化搭建：多规格商品、拼团秒杀、优惠券积分、分销、会员卡、多门店、点餐预约与万能表单，我们代搭建代维护。",
-     "商城小程序,微信商城,小程序开发,拼团,分销,会员卡,多门店,点餐预约", "miniprogram", p_miniprogram),
-    ("cases.html", "网站案例｜商会·教育实训·数字经济研究院",
-     "网站案例：广东省湖南攸县商会、才猎天下大数据、湾区（广东）数字经济研究院，展示不同行业的栏目结构与官网上线方法。",
-     "网站案例,商协会官网,教育机构官网,研究院官网,企业官网案例", "cases", p_cases),
+     "微信商城小程序搭建与代维护：多规格商品、订单消息、拼团秒杀、优惠券积分、分销、会员卡、多门店、点餐预约与万能表单，按行业场景组合。首年 9980 元起含设计与上线，次年续费 3980 元/年，可与官网包年一起做。",
+     "商城小程序,微信商城搭建,小程序开发,拼团秒杀,分销,会员卡,多门店,点餐预约,9980元", "miniprogram", p_miniprogram),
+    ("cases.html", "网站案例｜7 个行业官网实拍与设计讲解",
+     "7 个可公开访问的企业官网案例：广东省湖南攸县商会、才猎天下大数据、湾区（广东）数字经济研究院、建卓科技、莞湘投资咨询、逆龄韶华生命科技、雷一鸣工作室，附 PC 端与手机端实拍截图及逐站设计讲解。",
+     "网站案例,商协会官网,教育实训官网,研究院官网,节能科技官网,投融资咨询官网,生命科技官网,官网实拍,网站设计讲解", "cases", p_cases),
     ("service.html", "服务亮点｜官网快上线与全年代运营维护",
-     "极站服务亮点：最快当天上线、纯静态轻快、修改即发布、全年代运营、搜索与 AI 友好、多端一致、官网小程序一体、安全运维托管更新。",
-     "网站代运营,网站维护更新,快速上线,搜索优化,官网维护", "service", p_service),
-    ("pricing.html", "价格套餐｜官网399元包年·设计满意再付款",
-     "极站官网包年 399 元：官网整站 + 全年代运营维护更新；设计满意再付款限前 10 名咨询者；商城小程序按需报价。",
-     "399元包年,网站价格,建站套餐,设计满意付款,官网包年", "pricing", p_pricing),
+     "极站 GOSITE 服务亮点：最快当天上线、纯静态轻快、修改即发布、全年代运营维护更新、搜索与 AI 友好、多端一致、官网与小程序一体、安全运维托管更新，八条服务标准覆盖官网从上线到长期运营的全过程。",
+     "网站代运营,网站维护更新,官网快速上线,搜索优化,AI可读官网,安全运维,托管更新,建站服务", "service", p_service),
+    ("pricing.html", "价格套餐｜官网399元包年·标准价998元·设计满意再付款",
+     "极站官网包年价格：限时价 399 元/年，仅限每月前 10 名顾客且资料齐全，含官网整站与全年代运营维护更新；标准价 998 元/年不限名额。微信商城小程序首年 9980 元起含设计上线，次年续费 3980 元/年。设计满意再付款。",
+     "399元包年,网站价格,建站套餐,998元标准价,商城小程序价格,9980元,设计满意付款,官网包年", "pricing", p_pricing),
     ("contact.html", "联系我们｜微信扫码咨询·先看设计稿",
-     "微信扫码咨询极站 GOSITE，说明行业、栏目与上线时间，我们出方案与首页设计稿；前 10 名咨询者设计满意再付款。",
-     "扫码咨询,官网建设咨询,微信咨询,设计满意付款", "contact", p_contact),
-    ("sitemap.html", "网站地图｜极站 GOSITE 全部页面入口",
-     "极站 GOSITE 网站地图：首页、网站建设、商城小程序、成功案例、服务亮点、价格套餐、联系我们全部页面入口，另提供 sitemap.xml 与 robots.txt。",
-     "网站地图,站点地图,sitemap,极站 GOSITE", "sitemap", p_sitemap),
+     "联系极站 GOSITE 咨询企业官网建设与微信商城小程序：说明行业、栏目与期望上线时间，即可获取方案与首页设计稿。每月前 10 名顾客先看稿满意再付款，微信扫码即可开始沟通。",
+     "官网建设咨询,微信扫码咨询,网站设计方案,设计满意付款,建站咨询,小程序搭建咨询", "contact", p_contact),
+    ("sitemap.html", "网站地图｜极站 GOSITE 全部页面与设计讲解索引",
+     "极站 GOSITE 网站地图：首页、网站建设、商城小程序、成功案例、服务亮点、价格套餐、联系我们与网站地图八个栏目入口，另有 7 个线上站点的设计讲解页，覆盖构思、框架、风格、配色与 SEO 剖析；同时提供 sitemap.xml 与 robots.txt。",
+     "网站地图,站点地图,sitemap,极站 GOSITE,网站设计讲解,页面索引,网站案例剖析", "sitemap", p_sitemap),
 ]
 
 
+PAGES.append((
+    "insights.html", "建站观察｜SEO、GEO 与官网成本文章",
+    "极站 GOSITE 建站观察：围绕中小企业官网建设与获客，结合公开数据梳理 AI 搜索与 GEO、官网结构优化、年度预算成本等话题，每篇附数据表与可执行建议。",
+    "建站观察,SEO优化,GEO优化,AI搜索,官网结构,建站成本,网站代运营", "insights", p_insights))
+
+for _a in ARTICLES:
+    PAGES.append((
+        _a["stem"] + ".html",
+        _a["title"] + "｜建站观察",
+        _a["desc"] + " 极站 GOSITE 建站观察系列。",
+        _a["keywords"] + ",建站观察",
+        _a["stem"],
+        (lambda a=_a: p_article(a)),
+    ))
+
+
+for _i, _c in enumerate(CASES):
+    PAGES.append((
+        _c["stem"] + ".html",
+        _c["name"] + " 网站设计讲解｜构思·框架·风格·配色·SEO",
+        _c["name"] + " 网站设计讲解：从站点构思与受众定位，到框架结构、设计风格、色彩搭配与 SEO 收录策略逐项拆解，并附 PC 端与手机端实拍截图。极站 GOSITE 案例剖析系列。",
+        "网站设计讲解,网站剖析,框架结构,色彩搭配,网站SEO,官网案例," + _c["name"],
+        _c["stem"],
+        (lambda i=_i: p_case_detail(CASES[i])),
+    ))
+
+
 def main():
+    global PAGE_KEY
     for filename, title, desc, kw, active, builder in PAGES:
+        PAGE_KEY = active
+        FAQ_COLLECTOR.pop(active, None)
         html = wrap(title, desc, kw, active, builder())
         with open(os.path.join(ROOT, filename), "w", encoding="utf-8") as f:
             f.write(html)
         print("generated", filename, len(html), "bytes")
+    with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8") as f:
+        f.write(p_404())
+    print("generated 404.html (noindex,follow / 无 canonical·OG·JSON-LD)")
 
 
 if __name__ == "__main__":
