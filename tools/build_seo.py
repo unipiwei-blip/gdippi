@@ -31,6 +31,7 @@ PAGES += [("article-icp-filing.html", "0.6", "monthly"), ("article-site-migratio
 PAGES += [("article-site-images.html", "0.6", "monthly"), ("article-domain-hosting.html", "0.6", "monthly")]
 PAGES += [("article-site-accessibility.html", "0.6", "monthly"), ("article-site-form-data.html", "0.6", "monthly")]
 PAGES += [("article-crawl-checklist.html", "0.6", "monthly"), ("article-brand-domain.html", "0.6", "monthly")]
+PAGES += [("article-ad-wording.html", "0.6", "monthly"), ("article-backup-restore.html", "0.6", "monthly")]
 PAGES += [("case-shanghui.html", "0.7", "monthly"), ("case-cailie.html", "0.7", "monthly"), ("case-baydea.html", "0.7", "monthly"), ("case-jianzhuo.html", "0.7", "monthly"), ("case-guanxiang.html", "0.7", "monthly"), ("case-niling.html", "0.7", "monthly"), ("case-leiyiming.html", "0.7", "monthly")]
 
 FONT_BOLD = "C:/Windows/Fonts/msyhbd.ttc"
