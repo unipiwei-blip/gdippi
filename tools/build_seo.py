@@ -34,6 +34,7 @@ PAGES += [("article-crawl-checklist.html", "0.6", "monthly"), ("article-brand-do
 PAGES += [("article-ad-wording.html", "0.6", "monthly"), ("article-backup-restore.html", "0.6", "monthly")]
 PAGES += [("article-faq-page.html", "0.6", "monthly"), ("article-miniprogram-qualification.html", "0.6", "monthly")]
 PAGES += [("article-image-copyright.html", "0.6", "monthly"), ("article-dead-link-404.html", "0.6", "monthly")]
+PAGES += [("article-https-certificate.html", "0.6", "monthly"), ("article-privacy-policy.html", "0.6", "monthly")]
 PAGES += [("case-shanghui.html", "0.7", "monthly"), ("case-cailie.html", "0.7", "monthly"), ("case-baydea.html", "0.7", "monthly"), ("case-jianzhuo.html", "0.7", "monthly"), ("case-guanxiang.html", "0.7", "monthly"), ("case-niling.html", "0.7", "monthly"), ("case-leiyiming.html", "0.7", "monthly")]
 
 FONT_BOLD = "C:/Windows/Fonts/msyhbd.ttc"
