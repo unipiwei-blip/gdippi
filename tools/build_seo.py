@@ -36,6 +36,7 @@ PAGES += [("article-faq-page.html", "0.6", "monthly"), ("article-miniprogram-qua
 PAGES += [("article-image-copyright.html", "0.6", "monthly"), ("article-dead-link-404.html", "0.6", "monthly")]
 PAGES += [("article-https-certificate.html", "0.6", "monthly"), ("article-privacy-policy.html", "0.6", "monthly")]
 PAGES += [("article-public-security-filing.html", "0.6", "monthly"), ("article-site-tampering.html", "0.6", "monthly")]
+PAGES += [("article-product-page-detail.html", "0.6", "monthly"), ("article-entity-change.html", "0.6", "monthly")]
 PAGES += [("article-mobile-first.html", "0.6", "monthly"), ("article-font-license.html", "0.6", "monthly")]
 PAGES += [("case-shanghui.html", "0.7", "monthly"), ("case-cailie.html", "0.7", "monthly"), ("case-baydea.html", "0.7", "monthly"), ("case-jianzhuo.html", "0.7", "monthly"), ("case-guanxiang.html", "0.7", "monthly"), ("case-niling.html", "0.7", "monthly"), ("case-leiyiming.html", "0.7", "monthly")]
 
