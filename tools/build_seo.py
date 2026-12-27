@@ -44,6 +44,7 @@ PAGES += [("article-mlps-baseline.html", "0.6", "monthly"), ("article-annual-rep
 PAGES += [("article-auto-renewal-notice.html", "0.6", "monthly"), ("article-business-entity-display.html", "0.6", "monthly")]
 PAGES += [("article-third-party-code.html", "0.6", "monthly"), ("article-case-authorization.html", "0.6", "monthly")]
 PAGES += [("article-popup-ad-compliance.html", "0.6", "monthly"), ("article-content-reprint.html", "0.6", "monthly")]
+PAGES += [("article-site-claim-evidence.html", "0.6", "monthly"), ("article-ai-chat-widget.html", "0.6", "monthly")]
 PAGES += [("case-shanghui.html", "0.7", "monthly"), ("case-cailie.html", "0.7", "monthly"), ("case-baydea.html", "0.7", "monthly"), ("case-jianzhuo.html", "0.7", "monthly"), ("case-guanxiang.html", "0.7", "monthly"), ("case-niling.html", "0.7", "monthly"), ("case-leiyiming.html", "0.7", "monthly")]
 
 FONT_BOLD = "C:/Windows/Fonts/msyhbd.ttc"
