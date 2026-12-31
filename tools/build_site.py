@@ -185,6 +185,8 @@ def head(title, desc, keywords):
     is_case = page.startswith("case-")
     is_article = page.startswith("article-")
     is_post = is_case or is_article
+    exact_title = any(a.get("exact_title") and a["title"] == title for a in ARTICLES) if is_article else False
+    doc_title = title if exact_title else title + " | " + BRAND
     today = datetime.date.today().isoformat()
     date_pub = today
     if is_article:
@@ -206,7 +208,7 @@ def head(title, desc, keywords):
                     "availability": "https://schema.org/InStock",
                     "description": "限时价，仅限每月前 10 名顾客且资料齐全；标准价 998 元 / 年"}},
         {"@type": "WebPage", "@id": url + "#webpage", "url": url,
-         "name": title + " | " + BRAND, "description": desc,
+         "name": doc_title, "description": desc,
          "isPartOf": {"@id": SITE_URL + "#website"}, "about": {"@id": org_id},
          "inLanguage": "zh-CN", "datePublished": date_pub, "dateModified": today,
          "primaryImageOfPage": {"@type": "ImageObject", "url": og}},
@@ -223,6 +225,13 @@ def head(title, desc, keywords):
         crumbs.append({"@type": "ListItem", "position": 2, "name": "建站观察",
                        "item": SITE_URL + "insights.html"})
         crumbs.append({"@type": "ListItem", "position": 3, "name": _a["title"], "item": url})
+        if exact_title:
+            graph.append({"@type": "Article", "@id": url + "#article",
+                          "headline": _a["title"], "description": desc,
+                          "image": og, "datePublished": date_pub,
+                          "dateModified": today, "inLanguage": "zh-CN",
+                          "publisher": {"@id": org_id},
+                          "mainEntityOfPage": {"@id": url + "#webpage"}})
     elif page != "index":
         label = next((t for t, u, k in NAV if k == page), "网站地图")
         crumbs.append({"@type": "ListItem", "position": 2, "name": label, "item": url})
@@ -244,12 +253,12 @@ def head(title, desc, keywords):
     itemprop = ('<meta itemprop="name" content="%s">\n'
                 '<meta itemprop="description" content="%s">\n'
                 '<meta itemprop="image" content="%s">\n'
-                % (html.escape(title + " | " + BRAND, quote=True),
+                % (html.escape(doc_title, quote=True),
                    esc_short, share_url))
-    d = dict(title=title, brand=BRAND, desc=desc, keywords=keywords,
+    d = dict(title=title, doc_title=doc_title, brand=BRAND, desc=desc, keywords=keywords,
              url=url, og=og, ld=ld, page=page,
              ogtype="article" if is_post else "website",
-             ogalt=title + " | " + BRAND,
+             ogalt=doc_title,
              ogdesc=ogdesc, ogimg=og_img, ogw=og_w, ogh=og_h,
              ogitype=og_itype, itemprop=itemprop)
     return '''<!DOCTYPE html>
@@ -257,7 +266,7 @@ def head(title, desc, keywords):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>%(title)s | %(brand)s</title>
+<title>%(doc_title)s</title>
 <meta name="description" content="%(desc)s">
 <meta name="keywords" content="%(keywords)s">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
@@ -267,7 +276,7 @@ def head(title, desc, keywords):
 <meta property="og:type" content="%(ogtype)s">
 <meta property="og:site_name" content="%(brand)s">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="%(title)s | %(brand)s">
+<meta property="og:title" content="%(doc_title)s">
 <meta property="og:description" content="%(ogdesc)s">
 <meta property="og:url" content="%(url)s">
 <meta property="og:image" content="%(ogimg)s">
@@ -276,7 +285,7 @@ def head(title, desc, keywords):
 <meta property="og:image:height" content="%(ogh)s">
 <meta property="og:image:alt" content="%(ogalt)s">
 %(itemprop)s<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="%(title)s | %(brand)s">
+<meta name="twitter:title" content="%(doc_title)s">
 <meta name="twitter:description" content="%(ogdesc)s">
 <meta name="twitter:image" content="%(ogimg)s">
 <meta name="theme-color" content="#1a6bff">
@@ -1395,9 +1404,9 @@ PAGES.append((
 for _a in ARTICLES:
     PAGES.append((
         _a["stem"] + ".html",
-        _a["title"] + "｜建站观察",
-        _a["desc"] + " 极站 GOSITE 建站观察系列。",
-        _a["keywords"] + ",建站观察",
+        _a["title"] if _a.get("exact_title") else _a["title"] + "｜建站观察",
+        _a["desc"] if _a.get("exact_title") else _a["desc"] + " 极站 GOSITE 建站观察系列。",
+        _a["keywords"] if _a.get("exact_title") else _a["keywords"] + ",建站观察",
         _a["stem"],
         (lambda a=_a: p_article(a)),
     ))
